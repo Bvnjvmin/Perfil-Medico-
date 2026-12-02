@@ -59,7 +59,7 @@ Como cuidador quiero ingresar manualmente la lectura de un glucómetro certifica
 | Firmar el checklist del Sprint 5 y repetir en Docker las filas verificadas en entorno de prueba | Habilitador | Sergio / Benjamín | 🟡 checklist firmado el 23-11 (HU 12, 13, 14, 15, 17 y 19 aceptadas con observaciones; HU 18 no aceptada); falta repetir las filas en Docker | `Base de datos/` |
 | Manual técnico final | HU 16 | Sergio / Benjamín | 🟡 `Manual_Tecnico.md` escrito el 26-11 (Benjamín) en la rama del PR n.º 4; en `main` sigue `Manual_Tecnico_BORRADOR.md` | `Documentos/` |
 | Corregir el informe 2.6 y la presentación según `Verificacion_cifras_informe26.md` | Habilitador | Benjamín / Matías | ⬜ | `Fase 2/Evidencias Grupales/` |
-| Evidencia del sprint (capturas `S6_xx`) | HU 9 / 16 | Matías | 🟡 capturas de la HU 9 subidas y renombradas; falta citarlas en `Evidencia_Sprint6.md` y las de Docker (HU 16) | `app_movil/evidencias/evidencias Sprint 6/` |
+| Evidencia del sprint (capturas `S6_xx`) | HU 9 / 16 | Matías | 🟡 capturas de la HU 9 subidas, renombradas y citadas en `Evidencia_Sprint6.md`; faltan las de Docker (HU 16) | `app_movil/evidencias/evidencias Sprint 6/` |
 | Anotar los hashes de commits de la app (Sprints 5 y 6) en la sección 8 | Habilitador | Matías | 🟡 Sprint 6 anotado en la sección 8; falta el Sprint 5 | Este archivo y `Sprint_5/` |
 | Retrospectiva del Sprint 6, el último día | — | Matías | 🟡 plantilla creada el 26-11; borrador redactado el 2-12 (`Retrospectiva_Sprint6.md`); falta revisarla con el equipo y subirla | `Metodologia_Scrum/Sprint_6/` |
 | Mantener una sola cabeza de migraciones (`a5b6c7d8e9f0`; si no se agregan tablas, no cambia) | Habilitador | Sergio | ✅ verificado el 1-12 sobre `main`: una sola cabeza (`a5b6c7d8e9f0`) y 15 migraciones | `backend/alembic/` |
@@ -70,7 +70,7 @@ Definición del equipo: *integrada al repositorio + probada + documentada.*
 
 | Historia | Integrada al repo | Probada | Documentada | ¿Terminada? |
 |---|---|---|---|---|
-| HU 9 (push real) | ✅ PR n.º 5 unido a `main` (27-11) | ✅ celulares Android reales (Matías 26-11, Sergio 27-11): app abierta y cerrada, `200 OK`, baja al cerrar sesión | ✅ guía y notas FCM, capturas `S6_01.x` (falta citarlas en `Evidencia_Sprint6.md`) | ✅ |
+| HU 9 (push real) | ✅ PR n.º 5 unido a `main` (27-11) | ✅ celulares Android reales (Matías 26-11, Sergio 27-11): app abierta y cerrada, `200 OK`, baja al cerrar sesión | ✅ guía y notas FCM, capturas `S6_01.x` citadas en `Evidencia_Sprint6.md` | ✅ |
 | HU 16 | 🟡 parche de seguridad y arreglo de D4 en el PR n.º 4, sin unir a `main` | 🟡 Docker 23-11: D0 a D3 y D5 ✅; D4 215 de 216 | 🟡 `Manual_Tecnico.md` y `Evidencia_Docker_Sprint5.md` solo en la rama del PR n.º 4 | 🟡 |
 | HU 20 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
 | HU 21 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
@@ -92,12 +92,12 @@ Definición del equipo: *integrada al repositorio + probada + documentada.*
 
 ## 5. Evidencia de pruebas del sprint
 
-HU 9: capturas `S6_01.0` a `S6_01.5d` subidas y renombradas con el formato `S6_` (1-12) en `app_movil/evidencias/evidencias Sprint 6/`. El detalle y la cita de cada captura se completan en `Evidencia_Sprint6.md` (pendiente de subir). Faltan las de Docker (HU 16). Cada captura debe indicar el criterio que respalda.
+HU 9: capturas `S6_01.0` a `S6_01.5d` subidas y renombradas con el formato `S6_` (1-12) en `app_movil/evidencias/evidencias Sprint 6/`. El detalle y el criterio que respalda cada captura están en `Evidencia_Sprint6.md`. Faltan las de Docker (HU 16). Cada captura debe indicar el criterio que respalda.
 
 ### Criterios sin captura todavía
 | Historia | Criterio | Estado |
 |---|---|---|
-| HU 9 | Push con la app cerrada en un celular real | ✅ Capturas `S6_01.x` subidas el 27-11; falta citarlas en `Evidencia_Sprint6.md` |
+| HU 9 | Push con la app cerrada en un celular real | ✅ Capturas `S6_01.x` subidas el 27-11 y citadas en `Evidencia_Sprint6.md`; la notificación con la app cerrada del todo la confirmó Sergio, pero no hay captura de ese estado (⬜ opcional) |
 | HU 16 | Prueba completa con Docker (D1 a D5) | 🟡 Corrida el 23-11; las capturas `S5_D1`, `S5_D2` y `S5_D5` se citan en `Evidencia_Docker_Sprint5.md`, pero **no se encontraron en `main` ni en la rama del PR n.º 4**. Faltan la captura de D3, repetir D4 y D6 |
 | HU 15 / 17 / 19 | Proveedor de IA real, Traccar y pulsera reales | Límites conocidos; no se prueban en este sprint |
 
