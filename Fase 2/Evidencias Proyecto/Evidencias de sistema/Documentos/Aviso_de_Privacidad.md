@@ -1,0 +1,53 @@
+# Aviso de privacidad — Perfil Médico+
+
+**Versión 1.0 · 1 de diciembre de 2026.** Proyecto académico; en las pruebas se usan datos ficticios.
+
+## 1. Quién trata tus datos
+
+Perfil Médico+ es un proyecto académico del curso Capstone (PTY4614) de Duoc UC, Sede Plaza Oeste, desarrollado por el Grupo 7 (Capstone_005D).
+
+- **Responsable del tratamiento:** el equipo del proyecto Perfil Médico+ (Grupo 7, Capstone_005D).
+- **Contacto:** Sergio Ocares, Product Owner del proyecto, se.ocares@duocuc.cl.
+
+## 2. Qué datos tratamos
+
+- **Cuenta:** nombre, correo y contraseña (almacenada cifrada con hash).
+- **Datos de salud** (sensibles): alergias, medicamentos, rutinas de cuidado, indicadores (peso, presión, glucosa) y contactos de emergencia. El RUT es opcional.
+- **Ubicación y eventos de la pulsera**, si la usas (en esta etapa, con un simulador).
+- **Consultas al asistente de IA** y un resumen de lo que se le envió.
+- **Identificador del celular**, para entregar las notificaciones.
+
+## 3. Para qué los usamos
+
+Solo para recordar medicamentos y rutinas, mostrar el seguimiento de la persona cuidada, avisar a sus cuidadores y dar orientación general con el asistente de IA. No los usamos para publicidad ni los vendemos.
+
+## 4. Consentimiento
+
+Para tratar datos de salud se requiere tu consentimiento expreso. En esta versión la app todavía no muestra una casilla de aceptación en el registro ni guarda la fecha y la versión aceptadas: es trabajo futuro. Mientras tanto, el sistema se usa con datos ficticios o con la autorización del titular dada al equipo. Si registras a una persona dependiente (un niño o una persona mayor), declaras ser su responsable o tener su autorización. Puedes retirar tu consentimiento eliminando el perfil; el borrado de la cuenta completa se atiende por correo (sección 7).
+
+## 5. Con quién se comparten
+
+- **Cuidadores** que tú invitas, solo con los permisos que tú les das.
+- **Notificaciones push (Google, Firebase Cloud Messaging).** El push está activo en esta versión. Cada aviso pasa por los servidores de Google para llegar al celular. Lo que se envía es el identificador del celular, el título del aviso («Recordatorio» o «Actividad sin confirmar») y su texto, que incluye el nombre del medicamento o la actividad, el nombre del perfil y la hora. Es decir, viaja un dato de salud asociado a una persona. Los mismos avisos se ven también dentro de la app.
+- **Asistente de IA.** En la demostración funciona en modo simulado y no sale ningún dato. Si se activa el modelo real (Claude Haiku 5.5, de Anthropic, empresa de EE. UU.), cada consulta envía un contexto mínimo: nombre de pila, edad, alergias, medicamentos activos, cumplimiento de los últimos 7 días e indicadores. No se envían RUT, correo, teléfonos, contactos de emergencia, ubicación ni datos de la pulsera.
+- No hay otros destinatarios.
+
+## 6. Cuánto tiempo los conservamos
+
+Mientras tu cuenta esté activa. Al eliminar un perfil se borran sus datos de salud, rutinas, pulseras y consultas de IA. Las posiciones de la pulsera se conservan 30 días.
+
+## 7. Tus derechos
+
+Puedes pedir acceso, rectificación, supresión, oposición, portabilidad o bloqueo de tus datos escribiendo a se.ocares@duocuc.cl. Hoy la edición y el borrado de perfiles se hacen desde la app; la descarga de datos y el borrado de la cuenta completa se atienden por correo.
+
+## 8. Seguridad
+
+Contraseñas con hash, sesión con token que vence a las 24 horas, permisos por perfil y claves guardadas fuera del código. Ningún sistema es infalible. Quedan como trabajo futuro: HTTPS en producción (la demostración es local), cifrado de los datos en reposo y registro de auditoría de accesos. Si ocurriera una brecha, te lo informaremos.
+
+## 9. Aviso importante
+
+La app **no reemplaza** a un profesional de la salud. En una urgencia llama al **131** (SAMU) o al *4141 (Salud Responde).
+
+## 10. Marco legal y cambios
+
+Rige la Ley 19.628. La Ley 21.719 la reforma y trata los datos de salud como sensibles; la Ley 21.855, publicada en el Diario Oficial el 23 de noviembre de 2026, postergó su entrada en vigencia al 15 de octubre de 2027. Si este aviso cambia, publicaremos una nueva versión. Este aviso no es asesoría legal.
