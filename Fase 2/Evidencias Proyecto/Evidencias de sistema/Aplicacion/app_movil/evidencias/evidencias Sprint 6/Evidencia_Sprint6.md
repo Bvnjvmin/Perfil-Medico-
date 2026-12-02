@@ -50,7 +50,9 @@ Pendientes con captura ⬜: `S6_00.1` (`docker compose ps`), `S6_00.2` (`pytest`
 
 Capturas de apoyo (no respaldan un criterio por sí solas): `S6_ap_login_app`, `S6_ap_navegador_url_docs`, `S6_ap_crear_perfil_salud`, `S6_ap_home_primero_completa_perfil`, `S6_ap_lista_medicamentos_paracetamol`, `S6_ap_avisos_recordatorio_ibuprofeno`, `S6_ap_agenda_ibuprofeno_confirmado` y `S6_ap_medicamentos_loratadina`.
 
-Pendiente con Sergio ⬜: confirmar que `S6_01.2c` llegó con la app cerrada (no se ve el estado de la app), el modelo de su celular (solo aparece el id `2506BPN68G` en `S6_00d`) y que `S6_01.5d` se tomó después de cerrar sesión (no tiene hora ni muestra el cierre).
+**HU 9: completa** (el PR n.º 5 se unió a `main` el 27-11 y se probó en celular real).
+
+Confirmado por Sergio: la notificación llegó con la app abierta y con la app cerrada (no hay captura del estado «cerrada», solo de la pantalla bloqueada en `S6_01.2c`); su dispositivo es el `2506BPN68G`, con Android 16; y `S6_01.5d` se tomó después de cerrar sesión (la captura no muestra la hora ni el cierre).
 
 ## 3. HU 20 — Glucosa (`S6_02`)
 
@@ -60,8 +62,8 @@ No aplica: el Product Owner dejó la HU 20 como proyección el 26-11. No hay cap
 
 | Historia | Criterio | Estado |
 | :--- | :--- | :--- |
-| HU 9 | Prueba independiente (C6, Sergio) | 🟡 cubierta con las capturas de Sergio (sección 2): token registrado, notificación con el celular bloqueado, aviso con la app abierta, envío `200 OK` y baja del token; ⬜ confirmar app cerrada y modelo del celular |
-| HU 9 | Notificación con la app cerrada del todo (deslizada desde apps recientes) | ⬜ confirmar; ni `S6_01.3b`, `S6_01.3c` ni `S6_01.2c` lo muestran |
+| HU 9 | Prueba independiente (C6, Sergio) | ✅ cubierta con las capturas de Sergio (sección 2): token registrado, notificación con el celular bloqueado, aviso con la app abierta, envío `200 OK` y baja del token al cerrar sesión |
+| HU 9 | Notificación con la app cerrada del todo (deslizada desde apps recientes) | ✅ confirmado por Sergio; sin captura del estado «cerrada» (ni `S6_01.3b`, `S6_01.3c` ni `S6_01.2c` lo muestran) |
 | HU 9 | Alerta de nivel 2 | Sin captura: la cuenta de prueba no tiene contactos y por defecto va solo a contactos |
 | HU 16 | `docker compose ps`, `pytest` en el contenedor, prueba de humo (`S6_00.1` a `S6_00.3`) | ⬜ pendiente |
 | HU 16 | `flutter analyze` y `flutter test` con el código de FCM (`S6_00.4`) | ⬜ pendiente |
