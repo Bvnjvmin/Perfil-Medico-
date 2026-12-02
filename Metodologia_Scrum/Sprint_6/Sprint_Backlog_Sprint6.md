@@ -1,7 +1,7 @@
 # Sprint Backlog — Sprint 6 (S15)
 
 **Proyecto:** Perfil Médico+ · Capstone_005D · Grupo 7
-**Periodo planificado:** 16 al 21 de noviembre de 2026 (semana 15 del Cronograma) · ⬜ confirmar si el equipo extiende el cierre hasta el jueves 26-11 por el push con FCM
+**Periodo planificado:** 16 al 21 de noviembre de 2026 (semana 15 del Cronograma) · el cierre se extendió hasta el 27-11: el push con FCM se probó y se unió a `main` ese día
 **Última actualización:** 1 de diciembre de 2026 (la HU 9 pasó a completa tras unir el PR n.º 5, el 27-11) · **Estado del sprint:** BORRADOR. Armado desde el repositorio (`main`), el informe 2.6, `Verificacion_cifras_informe26.md` y el paquete FCM del 23-11, con las decisiones del Product Owner del 26-11 sobre las HU 20, 21 y 22. Lo marcado con ⬜ lo confirma quien hizo ese trabajo.
 
 **Objetivo del sprint:** cerrar el proyecto para la entrega final: pruebas integrales con el backend en Docker, documentación (manual técnico, README, Docker), informe final y demo; y, si el tiempo lo permite, el push real con FCM (HU 9) y las historias del incremento (HU 20, 21 y 22).
@@ -19,7 +19,7 @@ Como equipo queremos el sistema dockerizado, con control de accesos por rol y da
   - `pytest` completo pasa dentro del contenedor y la prueba de humo (29 comprobaciones) se repite en Docker.
   - El control de acceso por rol (titular, cuidador con permisos, cuenta ajena) está cubierto por pruebas y por el checklist del Product Owner.
   - Los datos de prueba son simulados (sin datos reales de personas).
-- **Estado al 25-11:** 🟡 migraciones verificadas en Docker (`S5_00.1`, `S5_00.4`); falta la prueba completa (compose ps, health, pytest en contenedor, humo) y capturar D1 a D5. Ver `backend/docs/Guia_Docker_Compose_Sprint5.md`.
+- **Estado al 1-12:** 🟡 La prueba con Docker Compose se corrió el 23-11 (Benjamín): D0 a D3 y D5 ✅ (servicios arriba, `alembic current` en `a5b6c7d8e9f0 (head)`, `/health` 200, 43 rutas y 65 operaciones, prueba de humo 29 de 29). **D4 dio 215 de 216** por `test_traccar_apagado_sin_token_configurado` (el `TRACCAR_TOKEN` del `.env` quedaba activo en el contenedor; no era un error de la app). La corrección y el parche de seguridad están en el PR n.º 4 (rama `seguridad-y-evidencias-sprint5`), **sin unir a `main`**; con ese parche las pruebas son 226. Falta repetir D4, la captura de D3 y cerrar D6 (Traccar, opcional). Ver `backend/docs/Guia_Docker_Compose_Sprint5.md` y `Evidencia_Docker_Sprint5.md` (este último solo está en la rama del PR n.º 4).
 
 ### HU 9 (cierre) — Push real con FCM
 Como cuidador quiero recibir el aviso como notificación en el celular, aunque la app esté cerrada.
@@ -54,15 +54,15 @@ Como cuidador quiero ingresar manualmente la lectura de un glucómetro certifica
 | Crear el proyecto de Firebase y bajar `google-services.json` | HU 9 | Matías | ✅ 27-11 | `app_movil/android/app/` (no se sube) |
 | Aplicar `fcm_backend.patch`, activar `NOTIFICADOR=fcm`, levantar con `docker-compose.fcm.yml` | HU 9 | Benjamín | ✅ 27-11 | `backend/` |
 | Prueba de extremo a extremo con celular real y capturas | HU 9 | Matías / Benjamín (+ una persona que no escribió el código) | ✅ 27-11 | `app_movil/evidencias/evidencias Sprint 6/` |
-| Prueba completa con Docker (D1 a D5) | HU 16 | Benjamín | ⬜ | `backend/docs/` |
+| Prueba completa con Docker (D1 a D5) | HU 16 | Benjamín | 🟡 corrida el 23-11: D1, D2, D3 y D5 ✅; D4 215 de 216 (arreglo en el PR n.º 4, sin unir); falta repetir D4 y las capturas | `backend/docs/` |
 | Decidir HU 20, 21 y 22 (hacer / cubrir / proyección) | HU 20–22 | Sergio (Product Owner) | ✅ Decidido el 26-11: proyección | Sección 6 |
-| Firmar el checklist del Sprint 5 y repetir en Docker las filas verificadas en entorno de prueba | Habilitador | Sergio / Benjamín | ⬜ | `Base de datos/` |
-| Manual técnico final | HU 16 | Sergio / Benjamín | 🟡 borrador del 22-11 | `Documentos/` |
+| Firmar el checklist del Sprint 5 y repetir en Docker las filas verificadas en entorno de prueba | Habilitador | Sergio / Benjamín | 🟡 checklist firmado el 23-11 (HU 12, 13, 14, 15, 17 y 19 aceptadas con observaciones; HU 18 no aceptada); falta repetir las filas en Docker | `Base de datos/` |
+| Manual técnico final | HU 16 | Sergio / Benjamín | 🟡 `Manual_Tecnico.md` escrito el 26-11 (Benjamín) en la rama del PR n.º 4; en `main` sigue `Manual_Tecnico_BORRADOR.md` | `Documentos/` |
 | Corregir el informe 2.6 y la presentación según `Verificacion_cifras_informe26.md` | Habilitador | Benjamín / Matías | ⬜ | `Fase 2/Evidencias Grupales/` |
 | Evidencia del sprint (capturas `S6_xx`) | HU 9 / 16 | Matías | 🟡 capturas de la HU 9 subidas y renombradas; falta citarlas en `Evidencia_Sprint6.md` y las de Docker (HU 16) | `app_movil/evidencias/evidencias Sprint 6/` |
-| Anotar los hashes de commits de la app (Sprints 5 y 6) en la sección 8 | Habilitador | Matías | ⬜ | Este archivo y `Sprint_5/` |
-| Retrospectiva del Sprint 6, el último día | — | Matías | ⬜ | `Metodologia_Scrum/Sprint_6/` |
-| Mantener una sola cabeza de migraciones (`a5b6c7d8e9f0`; si no se agregan tablas, no cambia) | Habilitador | Sergio | ⬜ | `backend/alembic/` |
+| Anotar los hashes de commits de la app (Sprints 5 y 6) en la sección 8 | Habilitador | Matías | 🟡 Sprint 6 anotado en la sección 8; falta el Sprint 5 | Este archivo y `Sprint_5/` |
+| Retrospectiva del Sprint 6, el último día | — | Matías | ⬜ plantilla creada el 26-11; falta redactarla | `Metodologia_Scrum/Sprint_6/` |
+| Mantener una sola cabeza de migraciones (`a5b6c7d8e9f0`; si no se agregan tablas, no cambia) | Habilitador | Sergio | ✅ verificado el 1-12 sobre `main`: una sola cabeza (`a5b6c7d8e9f0`) y 15 migraciones | `backend/alembic/` |
 
 ## 3. Definition of Done — estado por historia
 
@@ -71,7 +71,7 @@ Definición del equipo: *integrada al repositorio + probada + documentada.*
 | Historia | Integrada al repo | Probada | Documentada | ¿Terminada? |
 |---|---|---|---|---|
 | HU 9 (push real) | ✅ PR n.º 5 unido a `main` (27-11) | ✅ celular Android real: app abierta y cerrada, `200 OK`, baja al cerrar sesión | ✅ guía y notas FCM, capturas `S6_01.x` (falta citarlas en `Evidencia_Sprint6.md`) | ✅ |
-| HU 16 | 🟡 | 🟡 migraciones en Docker; falta la prueba completa | 🟡 manual técnico en borrador | 🟡 |
+| HU 16 | 🟡 parche de seguridad y arreglo de D4 en el PR n.º 4, sin unir a `main` | 🟡 Docker 23-11: D0 a D3 y D5 ✅; D4 215 de 216 | 🟡 `Manual_Tecnico.md` y `Evidencia_Docker_Sprint5.md` solo en la rama del PR n.º 4 | 🟡 |
 | HU 20 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
 | HU 21 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
 | HU 22 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
@@ -82,9 +82,9 @@ Definición del equipo: *integrada al repositorio + probada + documentada.*
 
 | # | Prueba | Cómo | Resultado |
 |---|---|---|---|
-| P1 | `pytest app/tests` en el contenedor | `docker compose exec api pytest` | ⬜ (216 de 216 verificadas el 22-11 fuera de Docker) |
-| P2 | `alembic current` y `alembic check` | Docker | ✅ hecho en el Sprint 5; repetir si hay cambios |
-| P3 | Prueba de humo (29 comprobaciones) | `scripts/prueba_humo_sprint5.py` en Docker | ⬜ |
+| P1 | `pytest app/tests` en el contenedor | `docker compose exec api pytest` | 🟡 En Docker (23-11): 215 de 216; falla `test_traccar_apagado_sin_token_configurado` por el `TRACCAR_TOKEN` del `.env`, corregido en el PR n.º 4 (226 pruebas); falta repetir. Fuera de Docker: 216 de 216 (22-11) |
+| P2 | `alembic current` y `alembic check` | Docker | ✅ hecho en el Sprint 5 y repetido en Docker el 23-11 (`a5b6c7d8e9f0 (head)`, «No new upgrade operations detected») |
+| P3 | Prueba de humo (29 comprobaciones) | `scripts/prueba_humo_sprint5.py` en Docker | ✅ 29 de 29 (23-11) |
 | P4 | `flutter analyze` y `flutter test` con el código de FCM | Emulador | ⬜ |
 | P5 | App compila sin `google-services.json` y el push queda desactivado | `flutter run` | ⬜ |
 | P6 | Push con la app cerrada, con la app abierta y tras cerrar sesión | Celular real | ✅ 27-11 (capturas `S6_01.x`) |
@@ -98,19 +98,19 @@ Pendiente. Se completa en `app_movil/evidencias/evidencias Sprint 6/Evidencia_Sp
 | Historia | Criterio | Estado |
 |---|---|---|
 | HU 9 | Push con la app cerrada en un celular real | ✅ Capturas `S6_01.x` subidas el 27-11; falta citarlas en `Evidencia_Sprint6.md` |
-| HU 16 | Prueba completa con Docker (D1 a D5) | Pendiente |
+| HU 16 | Prueba completa con Docker (D1 a D5) | 🟡 Corrida el 23-11; las capturas `S5_D1`, `S5_D2` y `S5_D5` se citan en `Evidencia_Docker_Sprint5.md`, pero **no las vi en `main` ni en la rama del PR n.º 4**. Faltan la captura de D3, repetir D4 y D6 |
 | HU 15 / 17 / 19 | Proveedor de IA real, Traccar y pulsera reales | Límites conocidos; no se prueban en este sprint |
 
 ## 6. Decisiones del sprint
 
 Propuesta para confirmar en la reunión del equipo. Las decisiones 2 y 3 las tomó el Product Owner el 26-11.
 
-1. **Push real con FCM.** El 23-11 el Product Owner lo había dejado como límite conocido; el paquete FCM abre una última oportunidad con plazo duro el 26-11. ⬜ confirmar que el equipo intenta hacerlo en una rama aparte y que **no se une a `main` sin haber probado que la app compila**. Si falla, se usa el texto de límite conocido de `Notas_FCM_Sprint5.md`. **Resultado (27-11): funcionó en un celular real y el PR n.º 5 se unió a `main`; la HU 9 queda completa.**
+1. **Push real con FCM.** El 23-11 el Product Owner lo había dejado como límite conocido; el paquete FCM abre una última oportunidad con plazo duro el 26-11. ✅ Se hizo en una rama aparte (`fcm`) y se unió a `main` después de probarlo en un celular real. Si falla, se usa el texto de límite conocido de `Notas_FCM_Sprint5.md`. **Resultado (27-11): funcionó en un celular real y el PR n.º 5 se unió a `main`; la HU 9 queda completa.**
 2. **HU 20 (glucosa).** **Decidido (Product Owner, 26-11): proyección.** Se puede registrar glucosa como indicador (HU 12), pero la HU 20 no se cuenta como cubierta.
 3. **HU 21 y 22.** **Decidido (Product Owner, 26-11): proyección**, con el mismo tratamiento que la HU 18.
 4. **HU 18 (Health Connect).** Sigue como proyección (decisión del 23-11).
 5. **Congelamiento.** Desde el 2-12 solo se corrigen textos (acuerdo del paquete FCM).
-6. **Claves de Firebase.** `google-services.json` y la clave de la cuenta de servicio **nunca** se suben; el `.gitignore` se actualiza antes del primer `git add`.
+6. **Claves de Firebase.** `google-services.json` y la clave de la cuenta de servicio **nunca** se suben; el `.gitignore` se actualizó antes del primer `git add` (26-11, `1857f9e`) y hoy protege `**/backend/secrets/`.
 
 ## 7. Trabajo que pasa a la proyección
 
@@ -122,8 +122,8 @@ Acuerdo del Sprint 3: subir al repositorio al menos dos veces por semana.
 
 | Fecha | Qué se subió | Quién | Commits |
 |---|---|---|---|
-| ⬜ | Sprint Backlog 6 | Matías | ⬜ |
-| ⬜ | Rama `fcm` (app) | Matías | ⬜ |
-| ⬜ | Rama `fcm` (backend) | Benjamín | ⬜ |
-| ⬜ | Evidencia del Sprint 6 | Matías | ⬜ |
-| ⬜ | Retrospectiva del Sprint 6 | Matías | ⬜ |
+| 26-11 y 1-12 | Sprint Backlog 6: borrador y actualización con la HU 9 completa | Sergio | `e5708d2`, `c0180a2`, `5b46937` |
+| 26-11 | Rama `fcm`: push real en la app y el backend (registro de token y aviso en primer plano) | Cuenta `demoster18` | `37a74c9`; PR n.º 5 unido el 27-11 a las 19:23 (`7401b27`, Matías) |
+| 26-11 | Rama `fcm` (backend): el mismo commit `37a74c9` incluye el backend | Cuenta `demoster18` | `37a74c9` |
+| 27-11 y 1-12 | Evidencia del Sprint 6: capturas de la HU 9 (10 subidas por Sergio y las de Matías) y renombrado `S6_` | Sergio y Matías | `2877e36` a `e05947e` (Sergio), `d56a9b7` (Matías), `6349636` (renombrado, 1-12) |
+| 26-11 | Retrospectiva del Sprint 6: solo la plantilla; falta redactarla | Sergio | `01d7a0f`, `e5708d2` |
