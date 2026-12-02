@@ -36,7 +36,7 @@ Pendientes con captura ⬜: `S6_00.1` (`docker compose ps`), `S6_00.2` (`pytest`
 | **`S6_01.3a`** | `S6_01.3a_crear_medicamento_paracetamol.jpeg` | Matías | Medicamento creado para provocar la alerta real |
 | **`S6_01.3a2`** | `S6_01.3a2_medicamento_prueba_cada_3_min.jpeg` | Sergio | Medicamento de prueba para provocar la alerta |
 | **`S6_01.3b`** | `S6_01.3b_celular_recordatorio_push.jpeg` | Matías | Recordatorio (HU 9) como notificación del sistema |
-| **`S6_01.3c`** | `S6_01.3c_celular_alerta_nivel1_push.jpeg` | Matías | Alerta de nivel 1 «Actividad sin confirmar» (HU 10) como notificación del sistema. ⬜ confirmar si la app estaba cerrada del todo o en segundo plano |
+| **`S6_01.3c`** | `S6_01.3c_celular_alerta_nivel1_push.jpeg` | Matías | Alerta de nivel 1 «Actividad sin confirmar» (HU 10) como notificación del sistema (La app estaba en segundo plano). |
 | **`S6_01.3c2`** | `S6_01.3c2_alerta_sin_confirmar_app_abierta.jpeg` | Sergio | La alerta «Actividad sin confirmar» se ve en pantalla con la app abierta (17:06) |
 | **`S6_01.3d`** | `S6_01.3d_log_backend_fcm_200_ok.jpeg` | Matías | Registro del backend: `POST` a `fcm.googleapis.com` con `200 OK` en cada envío, sin `WARNING` ni `ERROR` |
 | **`S6_01.3d2`** | `S6_01.3d2_log_backend_fcm_200_ok.png` | Sergio | Registro del backend: `POST` con `200 OK` a las 20:06:41 UTC (17:06 locales) |
