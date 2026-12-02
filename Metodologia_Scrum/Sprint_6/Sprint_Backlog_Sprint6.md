@@ -2,7 +2,7 @@
 
 **Proyecto:** Perfil Médico+ · Capstone_005D · Grupo 7
 **Periodo planificado:** 16 al 21 de noviembre de 2026 (semana 15 del Cronograma) · ⬜ confirmar si el equipo extiende el cierre hasta el jueves 26-11 por el push con FCM
-**Última actualización:** 26 de noviembre de 2026 · **Estado del sprint:** BORRADOR. Armado desde el repositorio (`main`), el informe 2.6, `Verificacion_cifras_informe26.md` y el paquete FCM del 23-11, con las decisiones del Product Owner del 26-11 sobre las HU 20, 21 y 22. Lo marcado con ⬜ lo confirma quien hizo ese trabajo.
+**Última actualización:** 1 de diciembre de 2026 (la HU 9 pasó a completa tras unir el PR n.º 5, el 27-11) · **Estado del sprint:** BORRADOR. Armado desde el repositorio (`main`), el informe 2.6, `Verificacion_cifras_informe26.md` y el paquete FCM del 23-11, con las decisiones del Product Owner del 26-11 sobre las HU 20, 21 y 22. Lo marcado con ⬜ lo confirma quien hizo ese trabajo.
 
 **Objetivo del sprint:** cerrar el proyecto para la entrega final: pruebas integrales con el backend en Docker, documentación (manual técnico, README, Docker), informe final y demo; y, si el tiempo lo permite, el push real con FCM (HU 9) y las historias del incremento (HU 20, 21 y 22).
 **Product Owner:** Sergio Ocares · **Scrum Master:** Matías Pizarro
@@ -27,7 +27,7 @@ Como cuidador quiero recibir el aviso como notificación en el celular, aunque l
   - La app registra el token del celular al iniciar sesión y lo da de baja al cerrar sesión.
   - Con la app cerrada llega la notificación; con la app abierta se ve el aviso en pantalla.
   - Probado en un celular real, **por una persona que no escribió el código**.
-- **Estado al 25-11:** 🟡 código escrito (paquete `FCM_para_Matias`, parches `fcm_app.patch` y `fcm_backend.patch`); **sin compilar ni probar con Firebase real**. **Plazo duro: jueves 26-11.** Si no funciona en un celular real ese día, se descarta y se declara el límite (plan B en la guía del paquete).
+- **Estado al 1-12:** ✅ **Completa.** El PR n.º 5 (rama `fcm`) se unió a `main` el 27-11 a las 19:23 (Matías). El push se probó en un celular Android real: la notificación llega con la app abierta y con la app cerrada, el envío a Firebase responde `200 OK`, y al cerrar sesión el dispositivo se da de baja y deja de recibir avisos. Capturas `S6_01.0` a `S6_01.5d` en `app_movil/evidencias/evidencias Sprint 6/`. **Límites:** probado en un solo celular (Android) y sin prueba en iOS.
 
 ### HU 20 — Registro manual de glucosa
 Como cuidador quiero ingresar manualmente la lectura de un glucómetro certificado y verla en el historial del perfil.
@@ -50,16 +50,16 @@ Como cuidador quiero ingresar manualmente la lectura de un glucómetro certifica
 
 | Tarea | Historia | Responsable | Estado | Dónde |
 |---|---|---|---|---|
-| Aplicar `fcm_app.patch`, correr `flutter pub add firebase_core firebase_messaging`, `flutter analyze` y `flutter run` | HU 9 | Matías | ⬜ | `app_movil/` (rama `fcm`) |
-| Crear el proyecto de Firebase y bajar `google-services.json` | HU 9 | Matías | ⬜ | `app_movil/android/app/` (no se sube) |
-| Aplicar `fcm_backend.patch`, activar `NOTIFICADOR=fcm`, levantar con `docker-compose.fcm.yml` | HU 9 | Benjamín | ⬜ | `backend/` |
-| Prueba de extremo a extremo con celular real y capturas | HU 9 | Matías / Benjamín (+ una persona que no escribió el código) | ⬜ | `app_movil/evidencias/evidencias Sprint 6/` |
+| Aplicar `fcm_app.patch`, correr `flutter pub add firebase_core firebase_messaging`, `flutter analyze` y `flutter run` | HU 9 | Matías | ✅ 27-11 | `app_movil/` (rama `fcm`) |
+| Crear el proyecto de Firebase y bajar `google-services.json` | HU 9 | Matías | ✅ 27-11 | `app_movil/android/app/` (no se sube) |
+| Aplicar `fcm_backend.patch`, activar `NOTIFICADOR=fcm`, levantar con `docker-compose.fcm.yml` | HU 9 | Benjamín | ✅ 27-11 | `backend/` |
+| Prueba de extremo a extremo con celular real y capturas | HU 9 | Matías / Benjamín (+ una persona que no escribió el código) | ✅ 27-11 | `app_movil/evidencias/evidencias Sprint 6/` |
 | Prueba completa con Docker (D1 a D5) | HU 16 | Benjamín | ⬜ | `backend/docs/` |
 | Decidir HU 20, 21 y 22 (hacer / cubrir / proyección) | HU 20–22 | Sergio (Product Owner) | ✅ Decidido el 26-11: proyección | Sección 6 |
 | Firmar el checklist del Sprint 5 y repetir en Docker las filas verificadas en entorno de prueba | Habilitador | Sergio / Benjamín | ⬜ | `Base de datos/` |
 | Manual técnico final | HU 16 | Sergio / Benjamín | 🟡 borrador del 22-11 | `Documentos/` |
 | Corregir el informe 2.6 y la presentación según `Verificacion_cifras_informe26.md` | Habilitador | Benjamín / Matías | ⬜ | `Fase 2/Evidencias Grupales/` |
-| Evidencia del sprint (capturas `S6_xx`) | HU 9 / 16 | Matías | ⬜ | `app_movil/evidencias/evidencias Sprint 6/` |
+| Evidencia del sprint (capturas `S6_xx`) | HU 9 / 16 | Matías | 🟡 capturas de la HU 9 subidas y renombradas; falta citarlas en `Evidencia_Sprint6.md` y las de Docker (HU 16) | `app_movil/evidencias/evidencias Sprint 6/` |
 | Anotar los hashes de commits de la app (Sprints 5 y 6) en la sección 8 | Habilitador | Matías | ⬜ | Este archivo y `Sprint_5/` |
 | Retrospectiva del Sprint 6, el último día | — | Matías | ⬜ | `Metodologia_Scrum/Sprint_6/` |
 | Mantener una sola cabeza de migraciones (`a5b6c7d8e9f0`; si no se agregan tablas, no cambia) | Habilitador | Sergio | ⬜ | `backend/alembic/` |
@@ -70,11 +70,13 @@ Definición del equipo: *integrada al repositorio + probada + documentada.*
 
 | Historia | Integrada al repo | Probada | Documentada | ¿Terminada? |
 |---|---|---|---|---|
-| HU 9 (push real) | ⬜ rama `fcm` sin unir a `main` | ⬜ sin compilar ni probar con celular real | 🟡 guía y notas FCM | ⬜ |
+| HU 9 (push real) | ✅ PR n.º 5 unido a `main` (27-11) | ✅ celular Android real: app abierta y cerrada, `200 OK`, baja al cerrar sesión | ✅ guía y notas FCM, capturas `S6_01.x` (falta citarlas en `Evidencia_Sprint6.md`) | ✅ |
 | HU 16 | 🟡 | 🟡 migraciones en Docker; falta la prueba completa | 🟡 manual técnico en borrador | 🟡 |
 | HU 20 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
 | HU 21 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
 | HU 22 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
+
+**Conteo de historias con evidencia (al 1-12): 17 de 22.** 14 completas (HU 1 a 14) y 3 con límite declarado (HU 15 con IA en modo simulado; HU 17 y 19 con simulador de pulsera). No se cuentan la HU 16 (prueba completa con Docker pendiente) ni las HU 18, 20, 21 y 22 (proyección).
 
 ## 4. Plan de pruebas del sprint
 
@@ -85,7 +87,7 @@ Definición del equipo: *integrada al repositorio + probada + documentada.*
 | P3 | Prueba de humo (29 comprobaciones) | `scripts/prueba_humo_sprint5.py` en Docker | ⬜ |
 | P4 | `flutter analyze` y `flutter test` con el código de FCM | Emulador | ⬜ |
 | P5 | App compila sin `google-services.json` y el push queda desactivado | `flutter run` | ⬜ |
-| P6 | Push con la app cerrada, con la app abierta y tras cerrar sesión | Celular real | ⬜ |
+| P6 | Push con la app cerrada, con la app abierta y tras cerrar sesión | Celular real | ✅ 27-11 (capturas `S6_01.x`) |
 | P7 | Lectura de glucosa registrada y vista en el gráfico (solo si se cubriera la HU 20) | Emulador | No aplica: la HU 20 queda como proyección |
 
 ## 5. Evidencia de pruebas del sprint
@@ -95,7 +97,7 @@ Pendiente. Se completa en `app_movil/evidencias/evidencias Sprint 6/Evidencia_Sp
 ### Criterios sin captura todavía
 | Historia | Criterio | Estado |
 |---|---|---|
-| HU 9 | Push con la app cerrada en un celular real | Pendiente (plazo 26-11) |
+| HU 9 | Push con la app cerrada en un celular real | ✅ Capturas `S6_01.x` subidas el 27-11; falta citarlas en `Evidencia_Sprint6.md` |
 | HU 16 | Prueba completa con Docker (D1 a D5) | Pendiente |
 | HU 15 / 17 / 19 | Proveedor de IA real, Traccar y pulsera reales | Límites conocidos; no se prueban en este sprint |
 
@@ -103,7 +105,7 @@ Pendiente. Se completa en `app_movil/evidencias/evidencias Sprint 6/Evidencia_Sp
 
 Propuesta para confirmar en la reunión del equipo. Las decisiones 2 y 3 las tomó el Product Owner el 26-11.
 
-1. **Push real con FCM.** El 23-11 el Product Owner lo había dejado como límite conocido; el paquete FCM abre una última oportunidad con plazo duro el 26-11. ⬜ confirmar que el equipo intenta hacerlo en una rama aparte y que **no se une a `main` sin haber probado que la app compila**. Si falla, se usa el texto de límite conocido de `Notas_FCM_Sprint5.md`.
+1. **Push real con FCM.** El 23-11 el Product Owner lo había dejado como límite conocido; el paquete FCM abre una última oportunidad con plazo duro el 26-11. ⬜ confirmar que el equipo intenta hacerlo en una rama aparte y que **no se une a `main` sin haber probado que la app compila**. Si falla, se usa el texto de límite conocido de `Notas_FCM_Sprint5.md`. **Resultado (27-11): funcionó en un celular real y el PR n.º 5 se unió a `main`; la HU 9 queda completa.**
 2. **HU 20 (glucosa).** **Decidido (Product Owner, 26-11): proyección.** Se puede registrar glucosa como indicador (HU 12), pero la HU 20 no se cuenta como cubierta.
 3. **HU 21 y 22.** **Decidido (Product Owner, 26-11): proyección**, con el mismo tratamiento que la HU 18.
 4. **HU 18 (Health Connect).** Sigue como proyección (decisión del 23-11).
@@ -112,7 +114,7 @@ Propuesta para confirmar en la reunión del equipo. Las decisiones 2 y 3 las tom
 
 ## 7. Trabajo que pasa a la proyección
 
-HU 18, HU 20, HU 21 y HU 22 (decisiones del Product Owner del 23 y 26-11); push real con FCM si no se verifica; prueba con Traccar y pulsera reales; prueba de la IA con un proveedor real.
+HU 18, HU 20, HU 21 y HU 22 (decisiones del Product Owner del 23 y 26-11); prueba con Traccar y pulsera reales; prueba de la IA con un proveedor real.
 
 ## 8. Seguimiento de commits del sprint
 
