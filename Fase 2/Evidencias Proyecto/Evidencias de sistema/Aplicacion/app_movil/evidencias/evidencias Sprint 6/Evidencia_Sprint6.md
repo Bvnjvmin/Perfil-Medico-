@@ -16,6 +16,10 @@
 | **`S6_00b`** | `S6_00b_env_creado_docker_version.jpeg` | Matías | `.env` creado desde `.env.example` y `docker --version` |
 | **`S6_00c`** | `S6_00c_celular_docs_api_cargada.jpeg` | Matías | `/docs` de la API abierto desde el celular: el celular llega al backend |
 | **`S6_00d`** | `S6_00d_flutter_run_app_instalada.png` | Sergio | `flutter run`: la app compila e instala en su celular |
+| **`S6_00.1`** | `S6_00.1_docker_compose_ps.jpeg` | Matías | Servicios `db` (`healthy`) y `api` en ejecución con Docker Compose desde `Perfil-Medico-priv` (código FCM + cambios de privacidad) |
+| **`S6_00.2`** | `S6_00.2_pytest_en_contenedor.jpeg` | Matías | `pytest -q` dentro del contenedor `api` en `Perfil-Medico-priv` (código FCM + privacidad): 226 aprobadas (`226 passed, 1 warning`) |
+| **`S6_00.3`** | `S6_00.3_prueba_humo.jpeg` *(pendiente)* | Matías | Intento de `prueba_humo_sprint5.py` en `Perfil-Medico-priv` (FCM + privacidad): `22/29 OK`; fallaron pulsera (`409`) y Traccar (`503`, integración desactivada en el contenedor) |
+| **`S6_00.4`** | `S6_00.4_flutter_analyze.jpeg` y `S6_00.4_flutter_test.jpeg` | Matías | `flutter analyze` (`No issues found!`) y `flutter test` (`+21: All tests passed!`) en `app_movil/` sobre `Perfil-Medico-priv` (código FCM + cambios de privacidad) |
 
 Pendientes con captura ⬜: `S6_00.1` (`docker compose ps`), `S6_00.2` (`pytest` en el contenedor), `S6_00.3` (prueba de humo) y `S6_00.4` (`flutter analyze` y `flutter test`).
 
@@ -83,8 +87,8 @@ No aplica: el Product Owner dejó la HU 20 como proyección el 26-11. No hay cap
 | HU 9 | Prueba independiente (C6, Sergio) | ✅ cubierta con las capturas de Sergio (sección 2): token registrado, notificación con el celular bloqueado, aviso con la app abierta, envío `200 OK` y baja del token al cerrar sesión |
 | HU 9 | Notificación con la app cerrada del todo (deslizada desde apps recientes) | ✅ confirmado por Sergio; sin captura del estado «cerrada» (ni `S6_01.3b`, `S6_01.3c` ni `S6_01.2c` lo muestran) |
 | HU 9 | Alerta de nivel 2 | Sin captura: la cuenta de prueba no tiene contactos y por defecto va solo a contactos |
-| HU 16 | `docker compose ps`, `pytest` en el contenedor, prueba de humo (`S6_00.1` a `S6_00.3`) | ⬜ pendiente |
-| HU 16 | `flutter analyze` y `flutter test` con el código de FCM (`S6_00.4`) | ⬜ pendiente |
+| HU 16 | `docker compose ps` (`S6_00.1`) y `pytest` en el contenedor (`S6_00.2`); prueba de humo (`S6_00.3`) | ✅ (`S6_00.2` y `S6_00.1`) / ⬜ (`S6_00.3` pendiente): `pytest` pasó con 226 pruebas en el contenedor; `prueba_humo_sprint5.py` quedó en `22/29 OK` con `503` en Traccar |
+| HU 16 | `flutter analyze` y `flutter test` con código FCM + privacidad (`S6_00.4`) | ✅ Verificado en `Perfil-Medico-priv` (`No issues found!` y `+21: All tests passed!`) |
 | Privacidad | «Cancelar» en el diálogo del dependiente (no abre el formulario) y en el de la IA (no envía la consulta) | Probado a mano, sin captura |
 
 Observaciones: `pytest` (216 de 216) lo corrió Sergio en su PC con los valores por defecto del `.env`, no en el contenedor. El aviso en pantalla repite «Recordatorio:» dos veces (visible en `S6_01.4`).
