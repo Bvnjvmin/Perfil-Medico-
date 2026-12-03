@@ -1,8 +1,8 @@
 # Evidencias de Sistema — Sprint 6
 **Proyecto:** Perfil Médico+ (APT122)
 **Fecha de ejecución:** 26-11-2026 (Matías, HU 9). Prueba C6 (Sergio): 27-11-2026, entre las 16:43 y las 17:41
-**Entorno de pruebas:** Docker Compose (`db` y `api`, con `docker-compose.fcm.yml`) + celular Android real (CLK LX3, Android 14) conectado por USB, en la misma red local que el PC
-**Cuentas de prueba:** ⬜ confirmar que los datos son simulados; en las capturas subidas se taparon los datos personales
+**Entorno de pruebas:** Docker Compose (`db` y `api`, con `docker-compose.fcm.yml`) + celular Android real (CLK LX3, Android 14) conectado por USB, en la misma red local que el PC. En la prueba C6, Sergio usó su propio celular (modelo `2506BPN68G`, Android 16)
+**Cuentas de prueba:** Sergio, `prueba.push@test.com`; Matías, ⬜ confirmar la cuenta. ⬜ Confirmar que los datos son simulados; en las capturas subidas se taparon los datos personales
 
 > Las capturas son `.jpeg` o `.png` y se nombran `S6_NN.M_descripcion`. Los códigos de la sección 2 se asignaron según lo que muestra cada captura y difieren de los de la plantilla original; la tabla indica el criterio que respalda cada una. No se citan capturas que no existan.
 
@@ -21,7 +21,7 @@
 | **`S6_00.3`** | `S6_00.3_prueba_humo.jpeg` *(pendiente)* | Matías | Intento de `prueba_humo_sprint5.py` en `Perfil-Medico-priv` (FCM + privacidad): `22/29 OK`; fallaron pulsera (`409`) y Traccar (`503`, integración desactivada en el contenedor) |
 | **`S6_00.4`** | `S6_00.4_flutter_analyze.jpeg` y `S6_00.4_flutter_test.jpeg` | Matías | `flutter analyze` (`No issues found!`) y `flutter test` (`+21: All tests passed!`) en `app_movil/` sobre `Perfil-Medico-priv` (código FCM + cambios de privacidad) |
 
-Pendientes con captura ⬜: `S6_00.1` (`docker compose ps`), `S6_00.2` (`pytest` en el contenedor), `S6_00.3` (prueba de humo) y `S6_00.4` (`flutter analyze` y `flutter test`).
+Pendientes con captura ⬜: `S6_00.1` (`docker compose ps`), `S6_00.2` (`pytest` en el contenedor), `S6_00.3` (prueba de humo) y `S6_00.4` (`flutter analyze` y `flutter test`). La prueba completa con Docker se corrió el 23-11 (Benjamín); su detalle está en `Evidencia_Docker_Sprint5.md`, que por ahora solo está en la rama del PR n.º 4.
 
 ## 2. HU 9 — Push real con FCM (`S6_01`)
 
@@ -40,7 +40,7 @@ Pendientes con captura ⬜: `S6_00.1` (`docker compose ps`), `S6_00.2` (`pytest`
 | **`S6_01.3a`** | `S6_01.3a_crear_medicamento_paracetamol.jpeg` | Matías | Medicamento creado para provocar la alerta real |
 | **`S6_01.3a2`** | `S6_01.3a2_medicamento_prueba_cada_3_min.jpeg` | Sergio | Medicamento de prueba para provocar la alerta |
 | **`S6_01.3b`** | `S6_01.3b_celular_recordatorio_push.jpeg` | Matías | Recordatorio (HU 9) como notificación del sistema |
-| **`S6_01.3c`** | `S6_01.3c_celular_alerta_nivel1_push.jpeg` | Matías | Alerta de nivel 1 «Actividad sin confirmar» (HU 10) como notificación del sistema (La app estaba en segundo plano). |
+| **`S6_01.3c`** | `S6_01.3c_celular_alerta_nivel1_push.jpeg` | Matías | Alerta de nivel 1 «Actividad sin confirmar» (HU 10) como notificación del sistema; la app estaba en segundo plano |
 | **`S6_01.3c2`** | `S6_01.3c2_alerta_sin_confirmar_app_abierta.jpeg` | Sergio | La alerta «Actividad sin confirmar» se ve en pantalla con la app abierta (17:06) |
 | **`S6_01.3d`** | `S6_01.3d_log_backend_fcm_200_ok.jpeg` | Matías | Registro del backend: `POST` a `fcm.googleapis.com` con `200 OK` en cada envío, sin `WARNING` ni `ERROR` |
 | **`S6_01.3d2`** | `S6_01.3d2_log_backend_fcm_200_ok.png` | Sergio | Registro del backend: `POST` con `200 OK` a las 20:06:41 UTC (17:06 locales) |
@@ -54,13 +54,13 @@ Pendientes con captura ⬜: `S6_00.1` (`docker compose ps`), `S6_00.2` (`pytest`
 
 Capturas de apoyo (no respaldan un criterio por sí solas): `S6_ap_login_app`, `S6_ap_navegador_url_docs`, `S6_ap_crear_perfil_salud`, `S6_ap_home_primero_completa_perfil`, `S6_ap_lista_medicamentos_paracetamol`, `S6_ap_avisos_recordatorio_ibuprofeno`, `S6_ap_agenda_ibuprofeno_confirmado` y `S6_ap_medicamentos_loratadina`.
 
-**HU 9: completa** (el PR n.º 5 se unió a `main` el 27-11 y se probó en celular real).
+**HU 9: completa** (el PR n.º 5 se unió a `main` el 27-11 y se probó en dos celulares Android reales: el de Matías, el 26-11, y el de Sergio, el 27-11).
 
 Confirmado por Sergio: la notificación llegó con la app abierta y con la app cerrada (no hay captura del estado «cerrada», solo de la pantalla bloqueada en `S6_01.2c`); su dispositivo es el `2506BPN68G`, con Android 16; y `S6_01.5d` se tomó después de cerrar sesión (la captura no muestra la hora ni el cierre).
 
 ## 3. HU 20 — Glucosa (`S6_02`)
 
-No aplica: el Product Owner dejó la HU 20 como proyección el 26-11. No hay capturas de esta historia. 
+No aplica: el Product Owner dejó la HU 20 como proyección el 26-11. No hay capturas de esta historia.
 
 ## 4. Privacidad y consentimiento (S6_03)
 
@@ -85,10 +85,9 @@ No aplica: el Product Owner dejó la HU 20 como proyección el 26-11. No hay cap
 | Historia | Criterio | Estado |
 | :--- | :--- | :--- |
 | HU 9 | Prueba independiente (C6, Sergio) | ✅ cubierta con las capturas de Sergio (sección 2): token registrado, notificación con el celular bloqueado, aviso con la app abierta, envío `200 OK` y baja del token al cerrar sesión |
-| HU 9 | Notificación con la app cerrada del todo (deslizada desde apps recientes) | ✅ confirmado por Sergio; sin captura del estado «cerrada» (ni `S6_01.3b`, `S6_01.3c` ni `S6_01.2c` lo muestran) |
+| HU 9 | Notificación con la app cerrada del todo (deslizada desde apps recientes) | ✅ confirmado por Sergio; sin captura del estado «cerrada» (ni `S6_01.3b`, `S6_01.3c` ni `S6_01.2c` lo muestran). ⬜ Captura pendiente (opcional) |
 | HU 9 | Alerta de nivel 2 | Sin captura: la cuenta de prueba no tiene contactos y por defecto va solo a contactos |
 | HU 16 | `docker compose ps` (`S6_00.1`) y `pytest` en el contenedor (`S6_00.2`); prueba de humo (`S6_00.3`) | ✅ (`S6_00.2` y `S6_00.1`) / ⬜ (`S6_00.3` pendiente): `pytest` pasó con 226 pruebas en el contenedor; `prueba_humo_sprint5.py` quedó en `22/29 OK` con `503` en Traccar |
 | HU 16 | `flutter analyze` y `flutter test` con código FCM + privacidad (`S6_00.4`) | ✅ Verificado en `Perfil-Medico-priv` (`No issues found!` y `+21: All tests passed!`) |
-| Privacidad | «Cancelar» en el diálogo del dependiente (no abre el formulario) y en el de la IA (no envía la consulta) | Probado a mano, sin captura |
 
 Observaciones: `pytest` (216 de 216) lo corrió Sergio en su PC con los valores por defecto del `.env`, no en el contenedor. El aviso en pantalla repite «Recordatorio:» dos veces (visible en `S6_01.4`).
