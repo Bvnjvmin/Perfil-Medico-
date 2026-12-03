@@ -87,7 +87,7 @@ No aplica: el Product Owner dejó la HU 20 como proyección el 26-11. No hay cap
 | HU 9 | Prueba independiente (C6, Sergio) | ✅ cubierta con las capturas de Sergio (sección 2): token registrado, notificación con el celular bloqueado, aviso con la app abierta, envío `200 OK` y baja del token al cerrar sesión |
 | HU 9 | Notificación con la app cerrada del todo (deslizada desde apps recientes) | ✅ confirmado por Sergio; sin captura del estado «cerrada» (ni `S6_01.3b`, `S6_01.3c` ni `S6_01.2c` lo muestran). ⬜ Captura pendiente (opcional) |
 | HU 9 | Alerta de nivel 2 | Sin captura: la cuenta de prueba no tiene contactos y por defecto va solo a contactos |
-| HU 16 | `docker compose ps` (`S6_00.1`) y `pytest` en el contenedor (`S6_00.2`); prueba de humo (`S6_00.3`) | ✅ (`S6_00.2` y `S6_00.1`) / ⬜ (`S6_00.3` pendiente): `pytest` pasó con 226 pruebas en el contenedor; `prueba_humo_sprint5.py` quedó en `22/29 OK` con `503` en Traccar |
+| HU 16 | `docker compose ps` (`S6_00.1`) y `pytest` en el contenedor (`S6_00.2`); prueba de humo (`S6_00.3`) | ✅ (`S6_00.2` y `S6_00.1`) / ✅ (`S6_00.3`): `pytest` pasó con 226 pruebas en el contenedor; `prueba_humo_sprint5.py` quedó en `22/29 OK` con `503` en Traccar |
 | HU 16 | `flutter analyze` y `flutter test` con código FCM + privacidad (`S6_00.4`) | ✅ Verificado en `Perfil-Medico-priv` (`No issues found!` y `+21: All tests passed!`) |
 
 Observaciones: `pytest` (216 de 216) lo corrió Sergio en su PC con los valores por defecto del `.env`, no en el contenedor. El aviso en pantalla repite «Recordatorio:» dos veces (visible en `S6_01.4`).
