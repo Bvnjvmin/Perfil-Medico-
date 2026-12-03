@@ -21,7 +21,7 @@
 | **`S6_00.3`** | `S6_00.3_prueba_humo.jpeg` *(pendiente)* | Matías | Intento de `prueba_humo_sprint5.py` en `Perfil-Medico-priv` (FCM + privacidad): `22/29 OK`; fallaron pulsera (`409`) y Traccar (`503`, integración desactivada en el contenedor) |
 | **`S6_00.4`** | `S6_00.4_flutter_analyze.jpeg` y `S6_00.4_flutter_test.jpeg` | Matías | `flutter analyze` (`No issues found!`) y `flutter test` (`+21: All tests passed!`) en `app_movil/` sobre `Perfil-Medico-priv` (código FCM + cambios de privacidad) |
 
-Pendientes con captura ⬜: `S6_00.1` (`docker compose ps`), `S6_00.2` (`pytest` en el contenedor), `S6_00.3` (prueba de humo) y `S6_00.4` (`flutter analyze` y `flutter test`). La prueba completa con Docker se corrió el 23-11 (Benjamín); su detalle está en `Evidencia_Docker_Sprint5.md`, que por ahora solo está en la rama del PR n.º 4.
+La prueba completa con Docker se corrió el 23-11 (Benjamín); su detalle está en `Evidencia_Docker_Sprint5.md`, que por ahora solo está en la rama del PR n.º 4.
 
 ## 2. HU 9 — Push real con FCM (`S6_01`)
 
