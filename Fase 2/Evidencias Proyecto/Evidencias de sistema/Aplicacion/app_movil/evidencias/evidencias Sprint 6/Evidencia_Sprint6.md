@@ -58,7 +58,25 @@ Confirmado por Sergio: la notificación llegó con la app abierta y con la app c
 
 No aplica: el Product Owner dejó la HU 20 como proyección el 26-11. No hay capturas de esta historia. 
 
-## 4. Criterios sin captura
+## 4. Privacidad y consentimiento (S6_03)
+
+**Objetivo:** el usuario acepta el aviso de privacidad antes de registrarse, confirma que es responsable al registrar a un dependiente y es informado antes de la primera consulta a la IA. Probado por Matías (2-12) en el emulador Pixel 7, con datos ficticios y el backend de desarrollo.
+
+| Código | Archivo de evidencia | Quién | Criterio que respalda |
+| :--- | :--- | :--- | :--- |
+| **`S6_03.1`** | `S6_03.1_registro_casilla_sin_marcar.jpg` | Matías | Con los campos llenos y la casilla sin marcar, «Registrarme» está desactivado |
+| **`S6_03.2`** | `S6_03.2_registro_casilla_marcada.jpeg` | Matías | Al marcar la casilla el botón se activa |
+| **`S6_03.3`** | `S6_03.3_aviso_privacidad_inicio.jpeg` | Matías | El aviso v1.1 se puede leer desde el registro |
+| **`S6_03.4`** | `S6_03.4_aviso_privacidad_consentimiento.jpeg` | Matías | La sección 4 describe el consentimiento, el dependiente y la IA |
+| **`S6_03.5`** | `S6_03.5_aviso_privacidad_derechos_y_marco_legal.jpeg` | Matías | Derechos, seguridad y marco legal (Ley 21.719 y 21.855) |
+| **`S6_03.6`** | `S6_03.6_confirmacion_dependiente.jpeg` | Matías | Confirmación de responsable antes de crear un dependiente |
+| **`S6_03.7`** | `S6_03.7_aviso_antes_primera_consulta_ia.jpeg` | Matías | Aviso previo a la primera consulta a la IA |
+| **`S6_03.8`** | `S6_03.8_primera_consulta_respondida.jpeg` | Matías | La consulta se envía tras aceptar |
+| **`S6_03.9`** | `S6_03.9_segunda_consulta_sin_aviso.jpeg` | Matías | El aviso no se repite en la segunda consulta |
+
+**Límite conocido:** la aceptación no se guarda en el servidor (falta fecha y versión del aviso). Queda como trabajo futuro; el aviso lo declara. La respuesta de la IA de estas pruebas es del modo simulado, no del modelo real.
+
+## 5. Criterios sin captura
 
 | Historia | Criterio | Estado |
 | :--- | :--- | :--- |
@@ -67,5 +85,6 @@ No aplica: el Product Owner dejó la HU 20 como proyección el 26-11. No hay cap
 | HU 9 | Alerta de nivel 2 | Sin captura: la cuenta de prueba no tiene contactos y por defecto va solo a contactos |
 | HU 16 | `docker compose ps`, `pytest` en el contenedor, prueba de humo (`S6_00.1` a `S6_00.3`) | ⬜ pendiente |
 | HU 16 | `flutter analyze` y `flutter test` con el código de FCM (`S6_00.4`) | ⬜ pendiente |
+| Privacidad | «Cancelar» en el diálogo del dependiente (no abre el formulario) y en el de la IA (no envía la consulta) | Probado a mano, sin captura |
 
 Observaciones: `pytest` (216 de 216) lo corrió Sergio en su PC con los valores por defecto del `.env`, no en el contenedor. El aviso en pantalla repite «Recordatorio:» dos veces (visible en `S6_01.4`).
