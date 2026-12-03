@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../models/sprint5.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../services/api_sprint5.dart';
+
+const String _claveAvisoIa = 'aviso_ia_aceptado';
 
 /// Asistente de IA (HU 15): orientación general sobre los datos del perfil. Siempre
 /// muestra el aviso de que no reemplaza a un profesional de la salud.
@@ -61,9 +64,41 @@ class _IaScreenState extends State<IaScreen> {
     }
   }
 
+  /// Antes de la primera consulta avisa qué se envía al proveedor de IA. Si la
+  /// persona ya lo aceptó en este celular, no vuelve a preguntar.
+  Future<bool> _confirmarAvisoDatos() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_claveAvisoIa) == true) return true;
+    if (!mounted) return false;
+    final acepta = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Antes de consultar a la IA'),
+        content: const Text(
+          'Se enviará un resumen de salud de este perfil (sin RUT, correo ni '
+          'teléfono) al proveedor de IA. Es orientación general y no '
+          'reemplaza a un profesional de la salud.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Aceptar'),
+          ),
+        ],
+      ),
+    );
+    if (acepta == true) await prefs.setBool(_claveAvisoIa, true);
+    return acepta == true;
+  }
+
   Future<void> _enviar() async {
     final texto = _pregunta.text.trim();
     if (texto.length < 3 || _enviando) return;
+    if (!await _confirmarAvisoDatos()) return;
     setState(() => _enviando = true);
     try {
       final consulta = await _api.preguntarIA(widget.token, widget.perfilId, texto);

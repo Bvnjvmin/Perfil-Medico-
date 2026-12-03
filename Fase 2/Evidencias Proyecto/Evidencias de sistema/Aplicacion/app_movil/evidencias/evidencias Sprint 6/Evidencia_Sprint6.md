@@ -16,6 +16,10 @@
 | **`S6_00b`** | `S6_00b_env_creado_docker_version.jpeg` | Matías | `.env` creado desde `.env.example` y `docker --version` |
 | **`S6_00c`** | `S6_00c_celular_docs_api_cargada.jpeg` | Matías | `/docs` de la API abierto desde el celular: el celular llega al backend |
 | **`S6_00d`** | `S6_00d_flutter_run_app_instalada.png` | Sergio | `flutter run`: la app compila e instala en su celular |
+| **`S6_00.1`** | `S6_00.1_docker_compose_ps.jpeg` | Matías | Servicios `db` (`healthy`) y `api` en ejecución con Docker Compose desde `Perfil-Medico-priv` (código FCM + cambios de privacidad) |
+| **`S6_00.2`** | `S6_00.2_pytest_en_contenedor.jpeg` | Matías | `pytest -q` dentro del contenedor `api` en `Perfil-Medico-priv` (código FCM + privacidad): 226 aprobadas (`226 passed, 1 warning`) |
+| **`S6_00.3`** | `S6_00.3_prueba_humo.jpeg` *(pendiente)* | Matías | Intento de `prueba_humo_sprint5.py` en `Perfil-Medico-priv` (FCM + privacidad): `22/29 OK`; fallaron pulsera (`409`) y Traccar (`503`, integración desactivada en el contenedor) |
+| **`S6_00.4`** | `S6_00.4_flutter_analyze.jpeg` y `S6_00.4_flutter_test.jpeg` | Matías | `flutter analyze` (`No issues found!`) y `flutter test` (`+21: All tests passed!`) en `app_movil/` sobre `Perfil-Medico-priv` (código FCM + cambios de privacidad) |
 
 Pendientes con captura ⬜: `S6_00.1` (`docker compose ps`), `S6_00.2` (`pytest` en el contenedor), `S6_00.3` (prueba de humo) y `S6_00.4` (`flutter analyze` y `flutter test`). La prueba completa con Docker se corrió el 23-11 (Benjamín); su detalle está en `Evidencia_Docker_Sprint5.md`, que por ahora solo está en la rama del PR n.º 4.
 
@@ -58,14 +62,32 @@ Confirmado por Sergio: la notificación llegó con la app abierta y con la app c
 
 No aplica: el Product Owner dejó la HU 20 como proyección el 26-11. No hay capturas de esta historia.
 
-## 4. Criterios sin captura
+## 4. Privacidad y consentimiento (S6_03)
+
+**Objetivo:** el usuario acepta el aviso de privacidad antes de registrarse, confirma que es responsable al registrar a un dependiente y es informado antes de la primera consulta a la IA. Probado por Matías (2-12) en el emulador Pixel 7, con datos ficticios y el backend de desarrollo.
+
+| Código | Archivo de evidencia | Quién | Criterio que respalda |
+| :--- | :--- | :--- | :--- |
+| **`S6_03.1`** | `S6_03.1_registro_casilla_sin_marcar.jpg` | Matías | Con los campos llenos y la casilla sin marcar, «Registrarme» está desactivado |
+| **`S6_03.2`** | `S6_03.2_registro_casilla_marcada.jpeg` | Matías | Al marcar la casilla el botón se activa |
+| **`S6_03.3`** | `S6_03.3_aviso_privacidad_inicio.jpeg` | Matías | El aviso v1.1 se puede leer desde el registro |
+| **`S6_03.4`** | `S6_03.4_aviso_privacidad_consentimiento.jpeg` | Matías | La sección 4 describe el consentimiento, el dependiente y la IA |
+| **`S6_03.5`** | `S6_03.5_aviso_privacidad_derechos_y_marco_legal.jpeg` | Matías | Derechos, seguridad y marco legal (Ley 21.719 y 21.855) |
+| **`S6_03.6`** | `S6_03.6_confirmacion_dependiente.jpeg` | Matías | Confirmación de responsable antes de crear un dependiente |
+| **`S6_03.7`** | `S6_03.7_aviso_antes_primera_consulta_ia.jpeg` | Matías | Aviso previo a la primera consulta a la IA |
+| **`S6_03.8`** | `S6_03.8_primera_consulta_respondida.jpeg` | Matías | La consulta se envía tras aceptar |
+| **`S6_03.9`** | `S6_03.9_segunda_consulta_sin_aviso.jpeg` | Matías | El aviso no se repite en la segunda consulta |
+
+**Límite conocido:** la aceptación no se guarda en el servidor (falta fecha y versión del aviso). Queda como trabajo futuro; el aviso lo declara. La respuesta de la IA de estas pruebas es del modo simulado, no del modelo real.
+
+## 5. Criterios sin captura
 
 | Historia | Criterio | Estado |
 | :--- | :--- | :--- |
 | HU 9 | Prueba independiente (C6, Sergio) | ✅ cubierta con las capturas de Sergio (sección 2): token registrado, notificación con el celular bloqueado, aviso con la app abierta, envío `200 OK` y baja del token al cerrar sesión |
 | HU 9 | Notificación con la app cerrada del todo (deslizada desde apps recientes) | ✅ confirmado por Sergio; sin captura del estado «cerrada» (ni `S6_01.3b`, `S6_01.3c` ni `S6_01.2c` lo muestran). ⬜ Captura pendiente (opcional) |
 | HU 9 | Alerta de nivel 2 | Sin captura: la cuenta de prueba no tiene contactos y por defecto va solo a contactos |
-| HU 16 | `docker compose ps`, `pytest` en el contenedor, prueba de humo (`S6_00.1` a `S6_00.3`) | 🟡 Corrida el 23-11 (Benjamín; D4 dio 215 de 216, arreglo en el PR n.º 4 sin unir); ⬜ capturas pendientes |
-| HU 16 | `flutter analyze` y `flutter test` con el código de FCM (`S6_00.4`) | ⬜ pendiente |
+| HU 16 | `docker compose ps` (`S6_00.1`) y `pytest` en el contenedor (`S6_00.2`); prueba de humo (`S6_00.3`) | ✅ (`S6_00.2` y `S6_00.1`) / ⬜ (`S6_00.3` pendiente): `pytest` pasó con 226 pruebas en el contenedor; `prueba_humo_sprint5.py` quedó en `22/29 OK` con `503` en Traccar |
+| HU 16 | `flutter analyze` y `flutter test` con código FCM + privacidad (`S6_00.4`) | ✅ Verificado en `Perfil-Medico-priv` (`No issues found!` y `+21: All tests passed!`) |
 
 Observaciones: `pytest` (216 de 216) lo corrió Sergio en su PC con los valores por defecto del `.env`, no en el contenedor. El aviso en pantalla repite «Recordatorio:» dos veces (visible en `S6_01.4`).

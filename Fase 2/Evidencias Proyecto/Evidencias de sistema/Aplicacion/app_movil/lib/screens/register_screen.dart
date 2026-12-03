@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
+import 'aviso_privacidad_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -16,6 +17,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _api = ApiService();
 
   bool _cargando = false;
+  bool _acepta = false;
   String? _error;
 
   Future<void> _registrar() async {
@@ -93,9 +95,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 12),
                 Text(_error!, style: const TextStyle(color: Colors.red)),
               ],
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
+              CheckboxListTile(
+                value: _acepta,
+                onChanged: (v) => setState(() => _acepta = v ?? false),
+                controlAffinity: ListTileControlAffinity.leading,
+                contentPadding: EdgeInsets.zero,
+                title: const Text(
+                  'He leído y acepto el aviso de privacidad, incluido el '
+                  'tratamiento de mis datos de salud',
+                ),
+                subtitle: Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const AvisoPrivacidadScreen(),
+                      ),
+                    ),
+                    child: const Text('Leer el aviso de privacidad'),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               FilledButton(
-                onPressed: _cargando ? null : _registrar,
+                onPressed: (_cargando || !_acepta) ? null : _registrar,
                 child: _cargando
                     ? const SizedBox(
                         height: 20,

@@ -1,6 +1,6 @@
 # Aviso de privacidad — Perfil Médico+
 
-**Versión 1.0 · 1 de diciembre de 2026.** Proyecto académico; en las pruebas se usan datos ficticios.
+**Versión 1.1 · 2 de diciembre de 2026.** Proyecto académico; en las pruebas se usan datos ficticios.
 
 ## 1. Quién trata tus datos
 
@@ -23,7 +23,7 @@ Solo para recordar medicamentos y rutinas, mostrar el seguimiento de la persona 
 
 ## 4. Consentimiento
 
-Para tratar datos de salud se requiere tu consentimiento expreso. En esta versión la app todavía no muestra una casilla de aceptación en el registro ni guarda la fecha y la versión aceptadas: es trabajo futuro. Mientras tanto, el sistema se usa con datos ficticios o con la autorización del titular dada al equipo. Si registras a una persona dependiente (un niño o una persona mayor), declaras ser su responsable o tener su autorización. Puedes retirar tu consentimiento eliminando el perfil; el borrado de la cuenta completa se atiende por correo (sección 7).
+Para tratar datos de salud se requiere tu consentimiento expreso. Al crear tu cuenta, la app te pide marcar una casilla de aceptación de este aviso; sin marcarla no se puede registrar. En esta versión todavía no se guarda en el servidor la fecha ni la versión aceptadas: es trabajo futuro. Al registrar a una persona dependiente (un niño o una persona mayor), la app te pide confirmar que eres su responsable o que tienes su autorización. Antes de tu primera consulta al asistente de IA, la app te informa qué datos se envían al proveedor. Mientras tanto, el sistema se usa con datos ficticios o con la autorización del titular dada al equipo. Puedes retirar tu consentimiento eliminando el perfil; el borrado de la cuenta completa se atiende por correo (sección 7).
 
 ## 5. Con quién se comparten
 

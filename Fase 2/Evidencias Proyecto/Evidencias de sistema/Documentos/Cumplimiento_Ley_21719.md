@@ -40,7 +40,7 @@
 
 | # | Brecha | Qué hacer | Quién |
 |---|---|---|---|
-| 1 | El aviso de privacidad **ya está redactado** (v1.0, 1-dic); falta la **casilla de aceptación** en el registro de la app | Subir el aviso al repositorio. La casilla es trabajo futuro (Matías) y el aviso lo declara | Sergio / Matías |
+| 1 | El aviso de privacidad **ya está redactado** (v1.1, 2-dic) y la app muestra la **casilla de aceptación** en el registro, la confirmación de responsable al crear un dependiente y el aviso antes de la primera consulta a la IA | Hecho en la app (Matías). Queda pendiente guardar la aceptación en el servidor (brecha 2) | Matías |
 | 2 | No se registra **cuándo y qué versión** del aviso aceptó la persona | Una columna en `usuarios` (fecha y versión) exige migración: decidirlo con Benjamín. Con la defensa a una semana, lo más sensato es declararlo como trabajo futuro | Benjamín |
 | 3 | Derecho de **acceso y portabilidad**: no hay un botón «descargar mis datos» | Documentarlo como trabajo futuro, o un endpoint simple que entregue los datos de un perfil en JSON | Benjamín |
 | 4 | Derecho de **supresión** a nivel de cuenta: existe borrar un perfil, pero hay que comprobar que borrar la cuenta elimina todo | Probarlo y anotar el resultado | Benjamín |
