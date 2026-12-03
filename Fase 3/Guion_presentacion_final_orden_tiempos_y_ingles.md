@@ -42,7 +42,7 @@ Inglés por persona: Sergio 2 min, Matías 2 min 25 s, Benjamín 2 min 25 s. Es 
 | Mostrar la aplicación durante la presentación | Diapositiva 11: caso de uso con demo en vivo o grabada y **cuatro capturas de la app** (modo simplificado, botón de ayuda, alertas al cuidador, pulsera y geocercas) como plan B |
 | Ajustar el modelo de datos a la norma | Diapositiva 9: vista general en estilo PostgreSQL con 17 tablas agrupadas y relaciones. **Falta que Sergio confirme que es la norma que pidió el docente** (notación y nivel de detalle); hay cuatro imágenes de detalle para las preguntas |
 | Mostrar las épicas | Diapositiva 6: nueve épicas en tres bloques de color (completas, con límite, proyección) |
-| Aplicar la ley de datos en la aplicación y en el proyecto | Diapositiva 5, tarjeta «Datos personales (Ley 21.719)»: qué está hecho en el proyecto, qué falta y qué queda por implementar en la app. **Pendiente real:** el aviso y el consentimiento en la app siguen sin implementar |
+| Aplicar la ley de datos en la aplicación y en el proyecto | Diapositiva 5, tarjeta «Datos personales (Ley 21.719)»: qué está hecho en el proyecto, qué falta y qué ya se implementó en la app. El aviso de privacidad y el consentimiento se implementaron en la app (PR n.º 7, probados en emulador el 2-dic); falta cifrado en reposo y HTTPS en producción |
 | Especificar más la arquitectura | Diapositiva 8: diagrama en inglés con capas, flujos, seguridad y Docker, y 1 min 45 s de guion |
 | Partir con el contexto y luego el equipo | Diapositiva 1: pregunta y cifra del INE a la vista; el equipo viene en la diapositiva 2. Si prefieren intercambiar las diapositivas 2 y 3 (contexto antes que equipo), es mover una diapositiva |
 | Especificar qué IA y de qué empresa | Diapositivas 8, 10 y 11: Claude Haiku 5.5, de Anthropic, en modo simulado en la demo; la prueba con el modelo real sigue pendiente (se dice como trabajo futuro) |
@@ -59,13 +59,13 @@ Inglés por persona: Sergio 2 min, Matías 2 min 25 s, Benjamín 2 min 25 s. Es 
 1. **Cronograma (diap. 7):** las marcas ✔ asumen que cada sprint cumplió; comparar con `Cronograma_Actividades_Equipo_PerfilMedico.xlsx` de la Fase 1.
 2. **Modelo de datos (diap. 9):** Sergio decide si queda la imagen en estilo PostgreSQL o la suya.
 3. **Limitación sobre la ley (diap. 5):** debe coincidir con lo que Matías y Sergio logren implementar antes del 1-dic.
-4. **Cifra de pruebas:** 226 en las diapositivas 10 y 12 (verificadas con pytest sobre `main` el 2-dic, sin Docker). La nota sobre 215 de 216 en Docker queda hasta que Benjamín repita la prueba en Docker con el código actual.
+4. **Cifra de pruebas:** 226 en las diapositivas 10 y 12 (verificadas con pytest sobre `main` el 2-dic, sin Docker, y dentro de Docker el mismo día con el commit `340b8aa`: 226 de 226, humo 29 de 29). La nota de 215 de 216 ya se retiró de la diapositiva 12.
 5. **La demo:** grabar un video de respaldo antes del 3-dic, con la pulsera como simulador y la IA en modo simulado.
 
 ## Qué no decir
 
 - Que la pulsera o Traccar son reales, que la IA es un modelo real en la demo, que el push funciona en iOS (solo se probó en un Android), o que «se probó» el modelo real (no se ha corrido).
-- «Cumplimos la ley de datos»: se aplican principios; el aviso y el consentimiento en la app son trabajo futuro.
+- «Cumplimos la ley de datos»: se aplican principios y se implementaron el aviso y el consentimiento, pero no hubo revisión legal.
 - Cifras que no estén en las diapositivas.
 
 ## Cómo ensayar (28 y 30-nov)
