@@ -47,7 +47,7 @@ Propuesta de Proyecto APT · Capstone_005D (Grupo 7) · Ingeniería Informática
   - Límites conocidos: pulsera y Traccar solo con simulador, IA solo en modo simulado (el proveedor real no se probó) y push sin prueba en iOS
 
 **Fase 3 — Presentación y defensa final (Semanas 16-18)**
-- [x] Presentación final y guion en [`Fase 3`](<./Fase 3>), junto con los diarios de reflexión 3.1 de los integrantes
+- [x] Presentación final en [`Fase 3`](<./Fase 3>), junto con los diarios de reflexión 3.1 de los integrantes
 
 ## Documentación
 
