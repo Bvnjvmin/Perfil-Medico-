@@ -4,7 +4,9 @@ Propuesta de Proyecto APT · Capstone_005D (Grupo 7) · Ingeniería Informática
 
 ## Estado del proyecto
 
-**Fase actual: Fase 3 — Presentación y defensa final** (Asignatura CAPSTONE, PTY4614; presentación del Grupo 7: viernes 4-dic-2026). La Fase 2 (desarrollo, Sprints 1 a 6) está cerrada.
+**Fase actual: Fase 2 — Desarrollo del Proyecto APT** (Asignatura CAPSTONE, PTY4614)
+
+**Historias de usuario con evidencia (al 3-12): 17 de 22** — 14 completas (HU 1 a 14) y 3 con límite declarado (HU 15 con IA en modo simulado; HU 17 y 19 con simulador de pulsera). No se cuentan la HU 16 (decisión del Product Owner) ni las HU 18, 20, 21 y 22 (proyección).
 
 **Fase 1 — Definición (completa):**
 - [x] Definición del proyecto y alcance del MVP
@@ -12,7 +14,7 @@ Propuesta de Proyecto APT · Capstone_005D (Grupo 7) · Ingeniería Informática
 - [x] Product Backlog y cronograma de actividades del equipo
 - [x] Exposición grupal sumativa (Semana 4)
 
-**Fase 2 — Desarrollo (completa, por sprint):**
+**Fase 2 — Desarrollo (por sprint):**
 - [x] Sprint 1 (S5-S6) — Autenticación, modelo de datos, estructura base de la app
   - Backend (FastAPI + PostgreSQL) con registro, login (JWT) y endpoint protegido
   - Migraciones con Alembic, Docker + docker-compose, 7 pruebas automatizadas
@@ -31,23 +33,20 @@ Propuesta de Proyecto APT · Capstone_005D (Grupo 7) · Ingeniería Informática
   - Backend: horarios por medicamento o rutina, generación programada de actividades (hoy y 2 días adelante), recordatorio 10 min antes (HU 9), alertas de nivel 1 a los 30 min y de nivel 2 a los 60 min (HU 10), `GET /alertas` y `POST /dispositivos`; 148 pruebas automatizadas. Contrato en [`Contrato_API_Sprint4.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend/Contrato_API_Sprint4.md>)
   - App: pantalla Avisos (recordatorios y alertas), modo simplificado del dependiente de un toque (HU 11), Panel con `GET /panel` y manejo de errores de conexión; `flutter analyze` sin avisos, 14 pruebas de Flutter y prueba manual de 10 flujos (34 capturas)
   - Cierre: checklist de aceptación del Product Owner con 17 de 17 criterios (8-11, ejecutado después del cierre del sprint) y retrospectiva final (11-11) — ver [`Metodologia_Scrum/Sprint_4`](<./Metodologia_Scrum/Sprint_4>)
-  - Límites conocidos: el push real al celular (FCM) no está implementado (los avisos se ven en la app y se registran en el log del backend) — ver [`Metodologia_Scrum/Sprint_4`](<./Metodologia_Scrum/Sprint_4>)
-- [x] Sprint 5 (S13-S14, 2 al 14-11) — Indicadores de salud e historial de cumplimiento, botón de asistencia, asistente de IA (modo simulado), pulsera GPS con geocercas y alertas de seguridad (con simulador), servidor Traccar *(HU 12, 13, 14, 15, 17 y 19 integradas y probadas; HU 18 sin iniciar; aceptación del Product Owner con observaciones, veredicto por firmar)*
+  - Límites conocidos en ese sprint: el push real al celular (FCM) no estaba implementado (los avisos se veían en la app y se registraban en el log del backend); se resolvió en el Sprint 6 — ver [`Metodologia_Scrum/Sprint_4`](<./Metodologia_Scrum/Sprint_4>)
+- [x] Sprint 5 (S13-S14, 2 al 14-11) — Indicadores de salud e historial de cumplimiento, botón de asistencia, asistente de IA (modo simulado), pulsera GPS con geocercas y alertas de seguridad (con simulador), servidor Traccar *(HU 12, 13, 14, 15, 17 y 19 integradas y probadas; HU 18 sin iniciar; checklist del Product Owner firmado el 23-11: HU 12, 13, 14, 15, 17 y 19 aceptadas con observaciones y HU 18 no aceptada)*
   - Base de datos: tablas `indicador_salud`, `pulsera`, `posicion`, `geocerca`, `evento_seguridad` y `consulta_ia`, con cuatro migraciones nuevas (cabeza `a5b6c7d8e9f0`) probadas en PostgreSQL y en Docker; 17 tablas en total
   - Backend: indicadores y gráfico de evolución, historial de cumplimiento (rango máximo de 92 días), botón de asistencia, pulsera con geocercas y eventos de seguridad (SOS, caída, batería baja, inactividad), recepción de Traccar y asistente de IA; 216 pruebas automáticas (210 más 6 del notificador FCM) y prueba de humo de 29 comprobaciones. Contrato en [`Contrato_API_Sprint5.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend/Contrato_API_Sprint5.md>)
   - App: pantallas de indicadores, cumplimiento, eventos de seguridad, pulsera con zonas, asistente de IA y botón «Necesito ayuda» en el modo simplificado; `flutter analyze` sin avisos y prueba manual con capturas `S5_xx`
-  - Cierre: checklist de aceptación del Product Owner (`Checklist_Aceptacion_PO_Sprint5.md`) ejecutado el 10 y 12-11 y ajustado el 20-11 — ver [`Metodologia_Scrum/Sprint_5`](<./Metodologia_Scrum/Sprint_5>)
-  - Límites conocidos: sin push real (FCM) en la app, pulsera y Traccar solo con simulador, IA solo en modo simulado, frecuencia cardíaca y presión por Health Connect (HU 18) sin iniciar, y prueba con Docker Compose completo pendiente de capturas
-- [x] Sprint 6 (S15, 16 al 21-11, con ajustes de cierre hasta el 3-dic) — Cierre: push real con FCM en la app, pruebas integrales con Docker, documentación (manual técnico), Informe Final y demo; glucosa manual, recordatorios extendidos y farmacias vía IA (HU 20, 21 y 22) y Health Connect (HU 18) quedan como proyección, por decisión del Product Owner *(cerrado; ver [`Metodologia_Scrum/Sprint_6`](<./Metodologia_Scrum/Sprint_6>))*
-  - Push real (HU 9): PR n.º 5 unido el 27-11; probado en un celular Android, con la app abierta y cerrada (no se probó en iOS). Se activa con `NOTIFICADOR=fcm` y el proyecto de Firebase del equipo; con `log` (valor por defecto) los avisos solo se registran
-  - Seguridad: PR n.º 4 unido el 2-12 — PyJWT 2.7.0 → 2.15.1 (la versión anterior tenía 17 vulnerabilidades según `pip-audit`), límite de intentos de inicio de sesión, la API no arranca con una `SECRET_KEY` débil, CORS cerrado por defecto y base de datos solo local. Cumplimiento de la Ley 21.719 en [`Cumplimiento_Ley_21719.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Documentos/Cumplimiento_Ley_21719.md>)
-  - Privacidad en la app: PR n.º 7 unido el 2-12 — aviso de privacidad, casilla de consentimiento y confirmación para el perfil dependiente; probado en emulador, con capturas `S6_03` en [`Evidencia_Sprint6.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/app_movil/evidencias/evidencias Sprint 6/Evidencia_Sprint6.md>)
-  - Docker: prueba completa repetida el 2-12 con el código actual — 43 rutas, migraciones al día, 226 de 226 pruebas dentro del contenedor y prueba de humo de 29 comprobaciones sobre PostgreSQL. Evidencia en [`Evidencia_Docker_Sprint5.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend/docs/Evidencia_Docker_Sprint5.md>); manual técnico en [`Manual_Tecnico.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Documentos/Manual_Tecnico.md>)
-  - Cierre: 17 de 22 historias con evidencia (14 completas y 3 con un límite declarado); retrospectiva del sprint en [`Metodologia_Scrum/Sprint_6`](<./Metodologia_Scrum/Sprint_6>)
-  - Límites conocidos: pulsera y Traccar solo con simulador, IA solo en modo simulado (el proveedor real no se probó) y push sin prueba en iOS
+  - Cierre: checklist de aceptación del Product Owner (`Checklist_Aceptacion_PO_Sprint5.md`) ejecutado el 10 y 12-11, ajustado el 20-11 y firmado el 23-11 — ver [`Metodologia_Scrum/Sprint_5`](<./Metodologia_Scrum/Sprint_5>)
+  - Límites conocidos: pulsera y Traccar solo con simulador, IA solo en modo simulado y frecuencia cardíaca y presión por Health Connect (HU 18) sin iniciar. El push real (FCM) se resolvió en el Sprint 6 y la prueba con Docker Compose se corrió el 23-11
+- [x] Sprint 6 (S15, 16 al 21-11; cierre extendido hasta el 27-11) — Cierre: pruebas integrales con Docker, documentación (manual técnico), Informe Final y demo; push real con FCM en la app; glucosa manual, recordatorios extendidos y farmacias vía IA (HU 20, 21 y 22) quedan como proyección, por decisión del Product Owner *(HU 9 completa; HU 16 con la prueba de Docker repetida, fuera del conteo; Sprint Backlog 6 cerrado)*
+  - Push real con FCM (HU 9): integrado a `main` el 27-11 (PR n.º 5) y probado en celulares Android reales (Matías, 26-11, y la prueba independiente de Sergio, 27-11): registro y baja del token, envío `200 OK`, notificación con la app abierta y con la app cerrada y ningún envío tras cerrar sesión; evidencia en [`Evidencia_Sprint6.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/app_movil/evidencias/evidencias Sprint 6/Evidencia_Sprint6.md>)
+  - Docker (HU 16): prueba con Docker Compose del 23-11 con servicios arriba, `alembic current` en `a5b6c7d8e9f0 (head)`, `/health` 200 y prueba de humo 29 de 29; `pytest` dio 215 de 216 por el `TRACCAR_TOKEN` del `.env` (no era un error de la app); la prueba se repitió después con `pytest` 226 de 226 y prueba de humo 29 de 29. El 2-12 se corrigió el Dockerfile para copiar `scripts/` (PR n.º 6)
+  - Documentos: aviso de privacidad v1.0 (declara el push con Firebase/Google y el uso de IA), cumplimiento de la Ley 21.719 (postergada al 15-10-2027 por la Ley 21.855) y verificación de las historias de usuario
+  - Límites conocidos: push probado solo en Android y sin prueba en iOS; pulsera y Traccar solo con simulador; IA solo en modo simulado; HU 18, 20, 21 y 22 como proyección — ver [`Metodologia_Scrum/Sprint_6`](<./Metodologia_Scrum/Sprint_6>)
 
 **Fase 3 — Presentación y defensa final (Semanas 16-18)**
-- [x] Presentación final en [`Fase 3`](<./Fase 3>), junto con los diarios de reflexión 3.1 de los integrantes
 
 ## Documentación
 
@@ -63,10 +62,11 @@ Propuesta de Proyecto APT · Capstone_005D (Grupo 7) · Ingeniería Informática
 - [Documentos de evaluación grupales (2.3, 2.4, 2.6)](<./Fase 2/Evidencias Grupales>) — [2.6 Informe final](<./Fase 2/Evidencias Grupales/2.6_APT122_InformeFinal_PerfilMedico.docx>). El 2.3 es la pauta de referencia del docente y se sube tal cual, sin rellenar. Las planillas de evaluación de avance/final no se suben al repositorio (uso interno del docente, confirmado con él).
 - [Diario de Reflexión y Autoevaluación individuales (2.1, 2.2)](<./Fase 2/Evidencias Individuales>) — un archivo por integrante, con el patrón `Apellido_Nombre_2.X_...docx` (mismo criterio que en Fase 1).
 - [Metodología Scrum — Sprint Backlog, actas y retrospectivas](<./Metodologia_Scrum>)
-- [Código del backend](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend>) (autenticación, perfil de salud, medicamentos y rutinas con horarios, agenda diaria, perfiles dependientes, cuidadores, panel, recordatorios y alertas escalonadas, indicadores de salud, cumplimiento, botón de asistencia, pulsera y geocercas, eventos de seguridad e IA)
-- [Código de la app móvil](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/app_movil>) (registro e inicio de sesión, perfil, medicamentos, rutinas, agenda diaria, perfiles dependientes, cuidadores con permisos, panel, avisos y modo simplificado, indicadores, cumplimiento, eventos de seguridad, pulsera y asistente de IA)
+- [Código del backend](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend>) (autenticación, perfil de salud, medicamentos y rutinas con horarios, agenda diaria, perfiles dependientes, cuidadores, panel, recordatorios y alertas escalonadas, indicadores de salud, cumplimiento, botón de asistencia, pulsera y geocercas, eventos de seguridad, IA y notificaciones push con FCM)
+- [Código de la app móvil](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/app_movil>) (registro e inicio de sesión, perfil, medicamentos, rutinas, agenda diaria, perfiles dependientes, cuidadores con permisos, panel, avisos y modo simplificado, indicadores, cumplimiento, eventos de seguridad, pulsera, asistente de IA y notificaciones push)
 - [Evidencia de pruebas del Sprint 4](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/app_movil/evidencias/evidencias Sprint 4/Evidencia_Sprint4.md>) y [contrato de API del Sprint 4](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend/Contrato_API_Sprint4.md>)
 - [Evidencia de pruebas del Sprint 5](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/app_movil/evidencias/evidencias Sprint 5/Evidencia_Sprint5.md>) y [contrato de API del Sprint 5](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend/Contrato_API_Sprint5.md>)
+- [Evidencia de pruebas del Sprint 6 (push real con FCM)](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/app_movil/evidencias/evidencias Sprint 6/Evidencia_Sprint6.md>)
 - [Guía de Docker Compose del Sprint 5](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend/docs/Guia_Docker_Compose_Sprint5.md>) y [notas sobre el push real (FCM)](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend/docs/Notas_FCM_Sprint5.md>)
 - [Modelo de datos (diagrama ER)](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Base de datos/modelo_datos.md>) y checklist de aceptación del Product Owner
 
@@ -105,7 +105,7 @@ Además, se suman tres funcionalidades 100% de software:
 - **Recordatorios extendidos:** indicaciones posteriores a una consulta médica y citas médicas pendientes, con recordatorio diario.
 - **Farmacias cercanas vía IA:** consulta sobre disponibilidad y precio de un medicamento, comparando por cercanía y precio — inspirado en herramientas públicas reales como [TuFarmacia.gob.cl](https://tufarmacia.minsal.cl/) (MINSAL) y comparadores como [BuscaFarma](https://buscafarma.cl/).
 
-Todo lo anterior se plantea como **incremento sobre el MVP base**, a priorizar en Fase 2 según el avance del equipo (ver Sprints 5-6 más abajo) — el MVP (autenticación, rutinas, recordatorios, permisos) es lo que se entrega sí o sí.
+Todo lo anterior se planteó como **incremento sobre el MVP base**, a priorizar en Fase 2 según el avance del equipo. Al cierre del Sprint 6, la glucosa manual (HU 20), los recordatorios extendidos (HU 21) y las farmacias vía IA (HU 22) quedan como proyección, y la lectura de frecuencia cardíaca y presión por Health Connect (HU 18) también — el MVP (autenticación, rutinas, recordatorios, permisos) es lo que se entrega sí o sí.
 
 ## Modelo de negocio (proyección a futuro)
 
@@ -125,6 +125,7 @@ Cada perfil dependiente adicional que la misma cuenta agregue (manteniendo el pr
 | Base de datos | **PostgreSQL** | Relacional; se ajusta a los datos interrelacionados del perfil dependiente y al modelo de cuenta titular + perfiles dependientes. |
 | Autenticación | **JWT** | Distingue entre usuario titular y perfiles dependientes, y controla accesos sobre datos médicos sensibles. |
 | Migraciones | **Alembic** | Versiona los cambios al esquema de base de datos junto con el código. |
+| Notificaciones push | **Firebase Cloud Messaging (FCM)** | Entrega los recordatorios y alertas como notificación en el celular, también con la app cerrada. |
 | Módulo de IA | API de modelo de lenguaje (LLM) | Consultas básicas de síntomas y farmacias, sin entrenar un modelo propio. |
 | Wearables (salud) | **Health Connect** | API gratuita y oficial de Android para leer datos de la pulsera inteligente (frecuencia cardíaca, presión referencial). |
 | Wearables (ubicación) | **Traccar** | Servidor propio (Docker) que recibe el GPS directo de la pulsera, sin depender de la app cerrada del fabricante. |
@@ -134,7 +135,7 @@ Cada perfil dependiente adicional que la misma cuenta agregue (manteniendo el pr
 
 ## Instrucciones para ejecutar el proyecto localmente
 
-### Backend (FastAPI) — Sprints 1 a 6 (autenticación, salud, cuidado, perfiles dependientes, cuidadores, panel, recordatorios y alertas, indicadores, cumplimiento, asistencia, pulsera y Traccar, eventos de seguridad, IA y push real con FCM)
+### Backend (FastAPI) — Sprints 1 a 6 (autenticación, salud, cuidado, perfiles dependientes, cuidadores, panel, recordatorios y alertas, indicadores, cumplimiento, asistencia, pulsera y Traccar, eventos de seguridad, IA y push con FCM)
 
 Código en [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend>).
 
@@ -148,9 +149,11 @@ docker compose up --build
 
 La API queda en `http://localhost:8000` y la documentación interactiva en `http://localhost:8000/docs`. Con Docker Compose, la API aplica las migraciones al arrancar y activa la tarea programada (`TAREAS_PROGRAMADAS=true`), que cada 60 s genera las actividades y crea recordatorios y alertas.
 
-Parámetros del Sprint 4 (con sus valores por defecto, en `app/core/config.py`; se pueden cambiar como variables de entorno): `RECORDATORIO_MINUTOS_ANTES=10`, `ALERTA_PLAZO_1_MINUTOS=30`, `ALERTA_PLAZO_2_MINUTOS=60`, `ZONA_HORARIA=America/Santiago`, `GENERAR_DIAS_ADELANTE=2` y `NOTIFICADOR=log`. Con `NOTIFICADOR=log` (valor por defecto) el notificador solo escribe los avisos en el log del backend y la app los muestra en la pantalla Avisos; con `NOTIFICADOR=fcm` se envían como push con Firebase (necesita el proyecto de Firebase y su cuenta de servicio, guardados solo en el `.env` local y nunca en el repositorio). El push real se probó en un celular Android.
+Parámetros del Sprint 4 (con sus valores por defecto, en `app/core/config.py`; se pueden cambiar como variables de entorno): `RECORDATORIO_MINUTOS_ANTES=10`, `ALERTA_PLAZO_1_MINUTOS=30`, `ALERTA_PLAZO_2_MINUTOS=60`, `ZONA_HORARIA=America/Santiago`, `GENERAR_DIAS_ADELANTE=2` y `NOTIFICADOR=log`. Por defecto los avisos no llegan al celular como push: el notificador solo los escribe en el log del backend y la app los muestra en la pantalla Avisos. Para el push real (Sprint 6) se activa `NOTIFICADOR=fcm` y se levanta con `docker-compose.fcm.yml`, con la clave de la cuenta de servicio de Firebase en `backend/secrets/`; esa clave, el `.env` y `google-services.json` nunca se suben al repositorio. Ver [notas sobre el push real (FCM)](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend/docs/Notas_FCM_Sprint5.md>).
 
 Parámetros del Sprint 5 (todos opcionales; los valores por defecto están en `app/core/config.py` y comentados en `.env.example`): `TRACCAR_TOKEN` (clave compartida con el servidor Traccar; vacía, la integración queda desactivada y responde 503), `BATERIA_BAJA_PORCENTAJE=15`, `EVENTO_VENTANA_DEDUP_MINUTOS=10`, `INACTIVIDAD_MINUTOS=180`, `INACTIVIDAD_RADIO_METROS=30`, `INACTIVIDAD_DESDE_HORA=8`, `INACTIVIDAD_HASTA_HORA=22`, `POSICIONES_DIAS_RETENCION=30`, `ALERTA_NIVEL_2_INCLUYE_TITULAR=false` y, para el asistente de IA, `IA_PROVEEDOR=simulado` (sin red ni clave; `anthropic` llama a la API real con `IA_API_KEY`, que va solo en el `.env` local y nunca en el repositorio), `IA_MODELO`, `IA_MAX_TOKENS`, `IA_TIMEOUT_SEGUNDOS` e `IA_MAX_CONSULTAS_DIA=30`. Para probar la pulsera sin hardware se usa `scripts/simular_pulsera.py` (con `--token` y `--id`, ver su encabezado); el servidor Traccar y su guía están en `backend/traccar/`. El asistente de IA está probado en modo simulado; el proveedor real no se probó.
+
+Si se deja un `TRACCAR_TOKEN` en el `.env`, una de las pruebas (`test_traccar_apagado_sin_token_configurado`) falla dentro del contenedor; con los valores por defecto pasan todas.
 
 **Sin Docker:**
 
@@ -163,7 +166,7 @@ alembic upgrade head
 TAREAS_PROGRAMADAS=true uvicorn app.main:app --reload   # sin esa variable no se generan actividades ni avisos solos
 ```
 
-**Pruebas** (226 pruebas; no requieren Docker ni PostgreSQL, usan SQLite en memoria; el 2-12 también se corrieron dentro del contenedor de Docker, con 226 de 226):
+**Pruebas** (216 pruebas: 210 más 6 del notificador FCM; no requieren Docker ni PostgreSQL, usan SQLite en memoria):
 
 ```bash
 pytest app/tests/ -v
@@ -171,7 +174,7 @@ pytest app/tests/ -v
 
 SQLite no valida llaves foráneas, así que los cambios de base de datos se prueban además contra PostgreSQL. Solo una persona crea migraciones de Alembic por sprint, para mantener una única cabeza en la cadena.
 
-### App móvil (Flutter) — Sprints 2 a 5: registro, perfil, medicamentos, rutinas, agenda, perfiles dependientes, cuidadores, panel, avisos, modo simplificado, indicadores, cumplimiento, eventos de seguridad, pulsera y asistente de IA
+### App móvil (Flutter) — Sprints 2 a 6: registro, perfil, medicamentos, rutinas, agenda, perfiles dependientes, cuidadores, panel, avisos, modo simplificado, indicadores, cumplimiento, eventos de seguridad, pulsera, asistente de IA y notificaciones push
 
 ```bash
 cd "Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/app_movil"
@@ -181,23 +184,7 @@ flutter analyze
 flutter test   # 20 pruebas
 ```
 
-En el emulador de Android la app apunta al backend local en `10.0.2.2:8000`. Para ver recordatorios y alertas, el backend debe estar corriendo con la tarea programada activa y la cuenta debe tener actividades con hora; los avisos se abren con la campana del Home. Los eventos de seguridad (botón «Necesito ayuda» y alertas de la pulsera) llegan a la pantalla «Eventos de seguridad».
-
-## Hitos del cierre (Sprint 6 y Fase 3)
-
-Referencias a los commits de `main` (cada hash se puede consultar con `git show <hash>`):
-
-| Fecha | Hito | Commit |
-|---|---|---|
-| 27-11 | PR n.º 5: push real con Firebase (FCM) en backend y app | `7401b27` |
-| 2-12 | PR n.º 4: parche de seguridad, manual técnico y formatos de la Fase 3 | `a36a417` |
-| 2-12 | PR n.º 6: Dockerfile con la carpeta `scripts/` | `53aa415` |
-| 2-12 | PR n.º 7: aviso de privacidad y consentimiento en la app | `b746051` |
-| 2-12 | Informe final 2.6 actualizado | `98ae26a` |
-| 2-12 | Diario 3.1, presentación final y guion en `Fase 3` | `34f5da3` |
-| 3-12 | Evidencia de Docker (226 de 226) y ajustes de presentación, guion e informe | `f5d3062` |
-
-La cadena de migraciones de Alembic no cambió en el Sprint 6: 15 migraciones y una sola cabeza (`a5b6c7d8e9f0`).
+En el emulador de Android la app apunta al backend local en `10.0.2.2:8000`. Para ver recordatorios y alertas, el backend debe estar corriendo con la tarea programada activa y la cuenta debe tener actividades con hora; los avisos se abren con la campana del Home. Los eventos de seguridad (botón «Necesito ayuda» y alertas de la pulsera) llegan a la pantalla «Eventos de seguridad». Para recibir push, la app necesita el `google-services.json` del proyecto de Firebase en `android/app/` (no se sube al repositorio); el push se probó solo en Android.
 
 ## Integrantes del equipo
 
@@ -220,15 +207,16 @@ Arquitectura de alto nivel orientada a servicios:
 - **Base de datos (PostgreSQL):** modelo relacional que conecta cuentas, perfiles dependientes, actividades de cuidado y su estado de cumplimiento. Versionada con Alembic.
 - **Servidor Traccar:** recibe la señal GPS de la pulsera inteligente directo, sin pasar por el fabricante, y reenvía cada posición a la API (`POST /traccar/posiciones`), que crea los eventos de seguridad. En el Sprint 5 el flujo se probó con el simulador de la pulsera; el servidor y la pulsera reales no se probaron.
 - **Servicio de IA:** integración externa vía API de LLM, desacoplada del núcleo del sistema. En el Sprint 5 es un asistente de orientación general (con texto fijo de urgencia y sin enviar RUT, correo ni teléfonos al modelo) que funciona en modo simulado por defecto; el proveedor real (`IA_PROVEEDOR=anthropic`) está implementado y no se probó. Las farmacias cercanas quedan para una etapa posterior.
-- **Sistema de notificaciones/alertas:** genera recordatorios y escala a alertas al cuidador cuando una actividad no se confirma en el tiempo esperado. Corre como una tarea dentro del proceso de la API; desde el Sprint 6 envía push real con Firebase (FCM), probado en un celular Android.
+- **Sistema de notificaciones/alertas:** genera recordatorios y escala a alertas al cuidador cuando una actividad no se confirma en el tiempo esperado. Corre como una tarea dentro del proceso de la API. Desde el Sprint 6, con `NOTIFICADOR=fcm`, el aviso se envía como push real a través de Firebase Cloud Messaging (probado en Android; sin prueba en iOS); por defecto sigue en `log`.
 
 ```
 [Pulsera GPS] ──> [Servidor Traccar] ──reenvía posiciones──┐
                                                            ▼
 [App Flutter] ──HTTPS─────────────────────────────> [API FastAPI] ──> [PostgreSQL]
-                                                           │
-                                                           ├──> [API LLM externa]  (orientación general; farmacias a futuro)
-                                                           └──> [Servicio de notificaciones/alertas]
+      ▲                                                    │
+      │                                                    ├──> [API LLM externa]  (orientación general; farmacias a futuro)
+      │                                                    └──> [Servicio de notificaciones/alertas]
+      └──────── push ──────── [Firebase FCM] <───────────────────────────┘
 ```
 
 *(Diagrama de arquitectura detallado y diagramas UML se agregan en [`Metodologia_Scrum`](<./Metodologia_Scrum>), conforme al Instructivo CAPSTONE.)*
