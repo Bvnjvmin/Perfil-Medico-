@@ -4,7 +4,7 @@ Propuesta de Proyecto APT · Capstone_005D (Grupo 7) · Ingeniería Informática
 
 ## Estado del proyecto
 
-**Fase actual: Fase 2 — Desarrollo del Proyecto APT** (Asignatura CAPSTONE, PTY4614)
+**Fase actual: Fase 3 — Presentación y defensa final** (Asignatura CAPSTONE, PTY4614; presentación del Grupo 7: viernes 4-dic-2026). La Fase 2 (desarrollo, Sprints 1 a 6) está cerrada.
 
 **Historias de usuario con evidencia (al 3-12): 17 de 22** — 14 completas (HU 1 a 14) y 3 con límite declarado (HU 15 con IA en modo simulado; HU 17 y 19 con simulador de pulsera). No se cuentan la HU 16 (decisión del Product Owner) ni las HU 18, 20, 21 y 22 (proyección).
 
@@ -47,6 +47,7 @@ Propuesta de Proyecto APT · Capstone_005D (Grupo 7) · Ingeniería Informática
   - Límites conocidos: push probado solo en Android y sin prueba en iOS; pulsera y Traccar solo con simulador; IA solo en modo simulado; HU 18, 20, 21 y 22 como proyección — ver [`Metodologia_Scrum/Sprint_6`](<./Metodologia_Scrum/Sprint_6>)
 
 **Fase 3 — Presentación y defensa final (Semanas 16-18)**
+- [x] Presentación final en [`Fase 3`](<./Fase 3>), junto con los diarios de reflexión 3.1 de los integrantes
 
 ## Documentación
 
@@ -166,7 +167,7 @@ alembic upgrade head
 TAREAS_PROGRAMADAS=true uvicorn app.main:app --reload   # sin esa variable no se generan actividades ni avisos solos
 ```
 
-**Pruebas** (216 pruebas: 210 más 6 del notificador FCM; no requieren Docker ni PostgreSQL, usan SQLite en memoria):
+**Pruebas** (226 pruebas; no requieren Docker ni PostgreSQL, usan SQLite en memoria; el 2-12 también se corrieron dentro del contenedor de Docker, con 226 de 226):
 
 ```bash
 pytest app/tests/ -v
@@ -185,6 +186,23 @@ flutter test   # 20 pruebas
 ```
 
 En el emulador de Android la app apunta al backend local en `10.0.2.2:8000`. Para ver recordatorios y alertas, el backend debe estar corriendo con la tarea programada activa y la cuenta debe tener actividades con hora; los avisos se abren con la campana del Home. Los eventos de seguridad (botón «Necesito ayuda» y alertas de la pulsera) llegan a la pantalla «Eventos de seguridad». Para recibir push, la app necesita el `google-services.json` del proyecto de Firebase en `android/app/` (no se sube al repositorio); el push se probó solo en Android.
+
+## Hitos del cierre (Sprint 6 y Fase 3)
+
+Referencias a los commits de `main` (cada hash se puede consultar con `git show <hash>`):
+
+| Fecha | Hito | Commit |
+|---|---|---|
+| 27-11 | PR n.º 5: push real con Firebase (FCM) en backend y app | `7401b27` |
+| 2-12 | PR n.º 4: parche de seguridad, manual técnico y formatos de la Fase 3 | `a36a417` |
+| 2-12 | PR n.º 6: Dockerfile con la carpeta `scripts/` | `53aa415` |
+| 2-12 | PR n.º 7: aviso de privacidad y consentimiento en la app | `b746051` |
+| 2-12 | Informe final 2.6 actualizado | `98ae26a` |
+| 2-12 | Diario 3.1 y presentación final en `Fase 3` | `34f5da3` |
+| 3-12 | Evidencia de Docker (226 de 226 y capturas D1 a D6) e informe ajustado | `f5d3062` |
+| 3-12 | Sprint Backlog, retrospectiva del Sprint 6 y README revisados por el Product Owner | `c171a6f` |
+
+La cadena de migraciones de Alembic no cambió en el Sprint 6: 15 migraciones y una sola cabeza (`a5b6c7d8e9f0`).
 
 ## Integrantes del equipo
 

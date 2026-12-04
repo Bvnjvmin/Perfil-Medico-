@@ -19,7 +19,7 @@ Como equipo queremos el sistema dockerizado, con control de accesos por rol y da
   - `pytest` completo pasa dentro del contenedor y la prueba de humo (29 comprobaciones) se repite en Docker.
   - El control de acceso por rol (titular, cuidador con permisos, cuenta ajena) está cubierto por pruebas y por el checklist del Product Owner.
   - Los datos de prueba son simulados (sin datos reales de personas).
-- **Estado al 3-12:** 🟡 La prueba con Docker Compose se corrió el 23-11 (Benjamín): D0 a D3 y D5 ✅ (servicios arriba, `alembic current` en `a5b6c7d8e9f0 (head)`, `/health` 200, 43 rutas y 65 operaciones, prueba de humo 29 de 29). **D4 dio 215 de 216** por `test_traccar_apagado_sin_token_configurado` (el `TRACCAR_TOKEN` del `.env` quedaba activo en el contenedor; no era un error de la app). La corrección y el parche de seguridad estaban en el PR n.º 4 (rama `seguridad-y-evidencias-sprint5`). Benjamín repitió después la prueba con Docker: `pytest` **226 de 226** y prueba de humo **29 de 29**, con su evidencia en el repositorio. ⬜ Confirmar que el PR n.º 4 está unido a `main`, la captura de D3 y D6 (Traccar, opcional). **La HU 16 no se cuenta en el total de 17 de 22 (decisión del Product Owner, 3-12).** Ver `backend/docs/Guia_Docker_Compose_Sprint5.md` y `Evidencia_Docker_Sprint5.md`.
+- **Estado al 3-12:** 🟡 La prueba con Docker Compose se corrió el 23-11 (Benjamín): D0 a D3 y D5 ✅ (servicios arriba, `alembic current` en `a5b6c7d8e9f0 (head)`, `/health` 200, 43 rutas y 65 operaciones, prueba de humo 29 de 29). **D4 dio 215 de 216** por `test_traccar_apagado_sin_token_configurado` (el `TRACCAR_TOKEN` del `.env` quedaba activo en el contenedor; no era un error de la app). La corrección y el parche de seguridad estaban en el PR n.º 4 (rama `seguridad-y-evidencias-sprint5`). Benjamín repitió después la prueba con Docker: `pytest` **226 de 226** y prueba de humo **29 de 29**, con su evidencia en el repositorio. ✅ El PR n.º 4 está unido a `main` (`a36a417`, 2-12) y las capturas de D1 a D6 están en `backend/evidencias/` (verificado el 4-12; la captura opcional del panel de Traccar no se tomó). **La HU 16 no se cuenta en el total de 17 de 22 (decisión del Product Owner, 3-12).** Ver `backend/docs/Guia_Docker_Compose_Sprint5.md` y `Evidencia_Docker_Sprint5.md`.
 
 ### HU 9 (cierre) — Push real con FCM
 Como cuidador quiero recibir el aviso como notificación en el celular, aunque la app esté cerrada.
@@ -54,10 +54,10 @@ Como cuidador quiero ingresar manualmente la lectura de un glucómetro certifica
 | Crear el proyecto de Firebase y bajar `google-services.json` | HU 9 | Matías | ✅ 26-11 | `app_movil/android/app/` (no se sube) |
 | Aplicar `fcm_backend.patch`, activar `NOTIFICADOR=fcm`, levantar con `docker-compose.fcm.yml` | HU 9 | Benjamín (lo aplicó Matías en su PC) | ✅ 26-11; Sergio verificó el parche, la clave y `pytest` (216 de 216) | `backend/` |
 | Prueba de extremo a extremo con celular real y capturas | HU 9 | Matías / Benjamín (+ una persona que no escribió el código) | ✅ Matías 26-11 (C1 a C5); Sergio 27-11 (C6) | `app_movil/evidencias/evidencias Sprint 6/` |
-| Prueba completa con Docker (D1 a D5) | HU 16 | Benjamín | 🟡 corrida el 23-11: D1, D2, D3 y D5 ✅; D4 215 de 216; repetida después con 226 de 226 y humo 29 de 29 (evidencia en el repositorio); ⬜ falta la captura de D3 y confirmar el PR n.º 4 en `main` | `backend/docs/` |
+| Prueba completa con Docker (D1 a D5) | HU 16 | Benjamín | 🟡 corrida el 23-11: D1, D2, D3 y D5 ✅; D4 215 de 216; repetida el 2-12 con 226 de 226 y humo 29 de 29; ✅ capturas de D1 a D6 y PR n.º 4 en `main` (verificado el 4-12) | `backend/docs/` |
 | Decidir HU 20, 21 y 22 (hacer / cubrir / proyección) | HU 20–22 | Sergio (Product Owner) | ✅ Decidido el 26-11: proyección | Sección 6 |
 | Firmar el checklist del Sprint 5 y repetir en Docker las filas verificadas en entorno de prueba | Habilitador | Sergio / Benjamín | 🟡 checklist firmado el 23-11 (HU 12, 13, 14, 15, 17 y 19 aceptadas con observaciones; HU 18 no aceptada); falta repetir las filas en Docker | `Base de datos/` |
-| Manual técnico final | HU 16 | Sergio / Benjamín | 🟡 `Manual_Tecnico.md` escrito el 26-11 (Benjamín); ⬜ confirmar que está en `main` y borrar `Manual_Tecnico_BORRADOR.md` de `Documentos/` | `Documentos/` |
+| Manual técnico final | HU 16 | Sergio / Benjamín | ✅ `Manual_Tecnico.md` en `main` desde el 2-12 (PR n.º 4); el borrador ya no está en `Documentos/` (verificado el 4-12) | `Documentos/` |
 | Corregir el informe 2.6 y la presentación según `Verificacion_cifras_informe26.md` | Habilitador | Benjamín / Matías | ⬜ | `Fase 2/Evidencias Grupales/` |
 | Evidencia del sprint (capturas `S6_xx`) | HU 9 / 16 | Matías | 🟡 capturas de la HU 9 subidas, renombradas y citadas en `Evidencia_Sprint6.md`; faltan las de Docker (HU 16) | `app_movil/evidencias/evidencias Sprint 6/` |
 | Anotar los hashes de commits de la app (Sprints 5 y 6) en la sección 8 | Habilitador | Matías | 🟡 Sprint 6 anotado en la sección 8; falta el Sprint 5 | Este archivo y `Sprint_5/` |
@@ -71,7 +71,7 @@ Definición del equipo: *integrada al repositorio + probada + documentada.*
 | Historia | Integrada al repo | Probada | Documentada | ¿Terminada? |
 |---|---|---|---|---|
 | HU 9 (push real) | ✅ PR n.º 5 unido a `main` (27-11) | ✅ celulares Android reales (Matías 26-11, Sergio 27-11): app abierta y cerrada, `200 OK`, baja al cerrar sesión | ✅ guía y notas FCM, capturas `S6_01.x` citadas en `Evidencia_Sprint6.md` | ✅ |
-| HU 16 | 🟡 ⬜ confirmar el PR n.º 4 (arreglo de D4 y parche de seguridad) en `main` | ✅ Docker repetido: 226 de 226 y humo 29 de 29 | 🟡 ⬜ confirmar `Manual_Tecnico.md` y `Evidencia_Docker_Sprint5.md` en `main` | 🟡 fuera del conteo de 17 de 22 (decisión del Product Owner, 3-12) |
+| HU 16 | ✅ PR n.º 4 (arreglo de D4 y parche de seguridad) en `main` (`a36a417`) | ✅ Docker repetido: 226 de 226 y humo 29 de 29 | ✅ `Manual_Tecnico.md` y `Evidencia_Docker_Sprint5.md` en `main` | 🟡 fuera del conteo de 17 de 22 (decisión del Product Owner, 3-12) |
 | HU 20 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
 | HU 21 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
 | HU 22 | ⬜ proyección (decisión 26-11) | ⬜ | ⬜ | ⬜ proyección |
@@ -98,7 +98,7 @@ HU 9: capturas `S6_01.0` a `S6_01.5d` subidas y renombradas con el formato `S6_`
 | Historia | Criterio | Estado |
 |---|---|---|
 | HU 9 | Push con la app cerrada en un celular real | ✅ Capturas `S6_01.x` subidas el 27-11 y citadas en `Evidencia_Sprint6.md`; la notificación con la app cerrada del todo la confirmó Sergio, pero no hay captura de ese estado (⬜ opcional) |
-| HU 16 | Prueba completa con Docker (D1 a D5) | 🟡 Corrida el 23-11 y repetida después (226 de 226 y humo 29 de 29), con su evidencia en el repositorio. ⬜ Confirmar que las capturas `S5_D1`, `S5_D2` y `S5_D5` citadas en `Evidencia_Docker_Sprint5.md` están en `main`; faltan la captura de D3 y D6 |
+| HU 16 | Prueba completa con Docker (D1 a D5) | 🟡 Corrida el 23-11 y repetida después (226 de 226 y humo 29 de 29), con su evidencia en el repositorio. ✅ Las capturas `S5_D1` a `S5_D6` están en `main` (`f5d3062`, verificado el 4-12) |
 | HU 15 / 17 / 19 | Proveedor de IA real, Traccar y pulsera reales | Límites conocidos; no se prueban en este sprint |
 
 ## 6. Decisiones del sprint
@@ -111,13 +111,13 @@ Las decisiones 2 y 3 las tomó el Product Owner el 26-11.
 4. **HU 18 (Health Connect).** Sigue como proyección (decisión del 23-11).
 5. **Congelamiento.** Desde el 2-12 solo se corrigen textos (acuerdo del paquete FCM).
 6. **Claves de Firebase.** `google-services.json` y la clave de la cuenta de servicio **nunca** se suben; el `.gitignore` se actualizó antes del primer `git add` (26-11, `1857f9e`) y hoy protege `**/backend/secrets/`.
-7. **HU 16 y PR n.º 4.** El Product Owner decidió (3-12) mantener el total en 17 de 22 sin contar la HU 16. ⬜ Confirmar que el PR n.º 4 (arreglo de D4 y parche de seguridad) está en `main`: la repetición de Docker con 226 pruebas lo supone.
+7. **HU 16 y PR n.º 4.** El Product Owner decidió (3-12) mantener el total en 17 de 22 sin contar la HU 16. ✅ El PR n.º 4 (arreglo de D4 y parche de seguridad) está en `main` desde el 2-12 (`a36a417`), verificado el 4-12.
 
 ## 7. Trabajo que pasa a la proyección
 
 HU 18, HU 20, HU 21 y HU 22 (decisiones del Product Owner del 23 y 26-11); prueba con Traccar y pulsera reales; prueba de la IA con un proveedor real; push en iOS (sin prueba).
 
-**Pendiente de la HU 16 (no es proyección):** confirmar el PR n.º 4 en `main`, la captura de D3 y D6 (Traccar, opcional).
+**HU 16:** ✅ PR n.º 4, capturas de D1 a D6 y manual técnico en `main` (verificado el 4-12). Sigue fuera del conteo de 17 de 22 por decisión del Product Owner (3-12).
 
 ## 8. Seguimiento de commits del sprint
 

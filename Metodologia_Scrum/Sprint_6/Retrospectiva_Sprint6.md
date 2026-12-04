@@ -16,7 +16,7 @@ Historias y trabajo comprometido: 5 (HU 9 cierre, HU 16, HU 20, HU 21 y HU 22) �
 
 **Estado final:**
 - **HU 9 (push con FCM): ✅ completa.** Integrada a `main` (PR n.º 5, `7401b27`, 27-11) y probada en celulares Android reales: Matías (26-11) y la prueba independiente de Sergio (C6, 27-11). Token registrado y dado de baja al cerrar sesión, envío `200 OK`, notificación con la app abierta y con la app cerrada. Sin prueba en iOS.
-- **HU 16 (seguridad y despliegue): 🟡 fuera del conteo.** Prueba con Docker del 23-11: D0 a D3 y D5 ✅; D4 dio 215 de 216; repetida después con 226 de 226 y humo 29 de 29. ⬜ Confirmar que el PR n.º 4 (arreglo y parche de seguridad) está en `main`.
+- **HU 16 (seguridad y despliegue): 🟡 fuera del conteo.** Prueba con Docker del 23-11: D0 a D3 y D5 ✅; D4 dio 215 de 216; repetida el 2-12 con 226 de 226 y humo 29 de 29. ✅ El PR n.º 4 (arreglo y parche de seguridad) está en `main` desde el 2-12 (`a36a417`).
 - **HU 20, 21 y 22: proyección** (decisión del Product Owner, 26-11).
 
 ## ¿Qué funcionó bien este sprint?
@@ -31,8 +31,8 @@ Historias y trabajo comprometido: 5 (HU 9 cierre, HU 16, HU 20, HU 21 y HU 22) �
 ## ¿Qué no funcionó o nos costó más de lo esperado?
 
 - El Dockerfile no copiaba `scripts/`: `probar_fcm.py` hubo que copiarlo al contenedor a mano y repetirlo en cada `--build`. Se corrigió el 2-12 (PR n.º 6).
-- En Docker, `test_traccar_apagado_sin_token_configurado` falló (215 de 216) porque el `TRACCAR_TOKEN` del `.env` quedaba activo en el contenedor; no era un error de la app. La corrección está en el PR n.º 4 y la prueba se repitió después con 226 de 226. ⬜ Confirmar que ese PR, el `Manual_Tecnico.md` final y `Evidencia_Docker_Sprint5.md` ya están en `main`.
-- Las capturas `S5_D1`, `S5_D2` y `S5_D5` se citan en `Evidencia_Docker_Sprint5.md`; ⬜ confirmar que están en `main` tras la repetición de Docker.
+- En Docker, `test_traccar_apagado_sin_token_configurado` falló (215 de 216) porque el `TRACCAR_TOKEN` del `.env` quedaba activo en el contenedor; no era un error de la app. La corrección está en el PR n.º 4 y la prueba se repitió después con 226 de 226. ✅ Ese PR, el `Manual_Tecnico.md` final y `Evidencia_Docker_Sprint5.md` están en `main` (verificado el 4-12).
+- Las capturas `S5_D1`, `S5_D2` y `S5_D5` se citan en `Evidencia_Docker_Sprint5.md`; ✅ están en `main` junto con D3, D4 y D6 (subidas el 3-12, `f5d3062`).
 - Git Bash convertía las rutas que empiezan con `/` en rutas de Windows y dejó una carpeta `C:` dentro del contenedor; se resolvió con `MSYS_NO_PATHCONV=1`.
 - La base local traía datos de pruebas anteriores (un token falso y perfiles antiguos): generaron `WARNING 400` repetidos hasta borrarlos.
 - El `.env` local con plazos cortos y un token de Traccar hizo fallar 8 pruebas de Sergio; con los valores por defecto pasan todas.
@@ -59,7 +59,7 @@ Historias y trabajo comprometido: 5 (HU 9 cierre, HU 16, HU 20, HU 21 y HU 22) �
 |---|---|---|
 | Agregar `COPY ./scripts ./scripts` al Dockerfile para que `probar_fcm.py` esté en el contenedor | Matías | ✅ PR n.º 6, `d9de4ef` (merge `53aa415`), 2-12 |
 | Aviso de privacidad por el uso de Firebase/Google (los avisos pasan por sus servidores) | Sergio | ✅ Aviso de privacidad v1.0 en `main`, declara el push activo |
-| Confirmar que el PR n.º 4 (arreglo de D4 y parche de seguridad) está en `main` | ⬜ Benjamín | ⬜ Antes del viernes 4-12 |
+| Confirmar que el PR n.º 4 (arreglo de D4 y parche de seguridad) está en `main` | Benjamín | ✅ Verificado el 4-12 (`a36a417`, unido el 2-12) |
 | Corregir el aviso en pantalla que repite «Recordatorio:» (`notificaciones_service.dart` o `main.dart`) | ⬜ (propuesta: Matías) | ⬜ |
 | Rotar la clave de la cuenta de servicio de Firebase, porque circuló entre el equipo | ⬜ | ⬜ |
 | Probar con una base limpia y sin medicamentos de prueba pendientes | ⬜ | ⬜ |
@@ -69,4 +69,4 @@ Historias y trabajo comprometido: 5 (HU 9 cierre, HU 16, HU 20, HU 21 y HU 22) �
 
 HU 18, HU 20, HU 21 y HU 22 (decisiones del Product Owner del 23 y 26-11); Traccar y pulsera reales; IA con proveedor real; push en iOS (sin prueba) y en otras plataformas.
 
-**Pendiente de la HU 16 (no es proyección):** confirmar el PR n.º 4 en `main`, la captura de D3 y D6 (Traccar, opcional).
+**HU 16:** ✅ PR n.º 4 en `main` (`a36a417`), capturas de D1 a D6 en `backend/evidencias/` y `Manual_Tecnico.md` en `main` (verificado el 4-12). La captura opcional del panel web de Traccar no se tomó. La HU 16 sigue fuera del conteo de 17 de 22 por decisión del Product Owner (3-12).
