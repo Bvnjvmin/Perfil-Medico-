@@ -4,7 +4,7 @@ Propuesta de Proyecto APT · Capstone_005D (Grupo 7) · Ingeniería Informática
 
 ## Estado del proyecto
 
-**Fase actual: Fase 2 — Desarrollo del Proyecto APT** (Asignatura CAPSTONE, PTY4614)
+**Fase actual: Fase 3 — Presentación y defensa final** (Asignatura CAPSTONE, PTY4614; presentación del Grupo 7: viernes 4-dic-2026). La Fase 2 (desarrollo, Sprints 1 a 6) está cerrada.
 
 **Fase 1 — Definición (completa):**
 - [x] Definición del proyecto y alcance del MVP
@@ -12,7 +12,7 @@ Propuesta de Proyecto APT · Capstone_005D (Grupo 7) · Ingeniería Informática
 - [x] Product Backlog y cronograma de actividades del equipo
 - [x] Exposición grupal sumativa (Semana 4)
 
-**Fase 2 — Desarrollo (por sprint):**
+**Fase 2 — Desarrollo (completa, por sprint):**
 - [x] Sprint 1 (S5-S6) — Autenticación, modelo de datos, estructura base de la app
   - Backend (FastAPI + PostgreSQL) con registro, login (JWT) y endpoint protegido
   - Migraciones con Alembic, Docker + docker-compose, 7 pruebas automatizadas
@@ -38,10 +38,16 @@ Propuesta de Proyecto APT · Capstone_005D (Grupo 7) · Ingeniería Informática
   - App: pantallas de indicadores, cumplimiento, eventos de seguridad, pulsera con zonas, asistente de IA y botón «Necesito ayuda» en el modo simplificado; `flutter analyze` sin avisos y prueba manual con capturas `S5_xx`
   - Cierre: checklist de aceptación del Product Owner (`Checklist_Aceptacion_PO_Sprint5.md`) ejecutado el 10 y 12-11 y ajustado el 20-11 — ver [`Metodologia_Scrum/Sprint_5`](<./Metodologia_Scrum/Sprint_5>)
   - Límites conocidos: sin push real (FCM) en la app, pulsera y Traccar solo con simulador, IA solo en modo simulado, frecuencia cardíaca y presión por Health Connect (HU 18) sin iniciar, y prueba con Docker Compose completo pendiente de capturas
-- [ ] Sprint 6 (S15, 16 al 21-11) — Cierre: pruebas integrales con Docker, documentación (manual técnico), Informe Final y demo; push real con FCM en la app (plazo 26-11); glucosa manual, recordatorios extendidos y farmacias vía IA (HU 20, 21 y 22) quedan como proyección, por decisión del Product Owner *(en curso; Sprint Backlog 6 en borrador)*
-  - Estado al 25-11: la glucosa ya se registra como indicador (HU 12); las HU 21 y 22 no están iniciadas; el push con FCM tiene el código escrito pero no se ha probado con Firebase real — ver [`Metodologia_Scrum/Sprint_6`](<./Metodologia_Scrum/Sprint_6>)
+- [x] Sprint 6 (S15, 16 al 21-11, con ajustes de cierre hasta el 3-dic) — Cierre: push real con FCM en la app, pruebas integrales con Docker, documentación (manual técnico), Informe Final y demo; glucosa manual, recordatorios extendidos y farmacias vía IA (HU 20, 21 y 22) y Health Connect (HU 18) quedan como proyección, por decisión del Product Owner *(cerrado; ver [`Metodologia_Scrum/Sprint_6`](<./Metodologia_Scrum/Sprint_6>))*
+  - Push real (HU 9): PR n.º 5 unido el 27-11; probado en un celular Android, con la app abierta y cerrada (no se probó en iOS). Se activa con `NOTIFICADOR=fcm` y el proyecto de Firebase del equipo; con `log` (valor por defecto) los avisos solo se registran
+  - Seguridad: PR n.º 4 unido el 2-12 — PyJWT 2.7.0 → 2.15.1 (la versión anterior tenía 17 vulnerabilidades según `pip-audit`), límite de intentos de inicio de sesión, la API no arranca con una `SECRET_KEY` débil, CORS cerrado por defecto y base de datos solo local. Cumplimiento de la Ley 21.719 en [`Cumplimiento_Ley_21719.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Documentos/Cumplimiento_Ley_21719.md>)
+  - Privacidad en la app: PR n.º 7 unido el 2-12 — aviso de privacidad, casilla de consentimiento y confirmación para el perfil dependiente; probado en emulador, con capturas `S6_03` en [`Evidencia_Sprint6.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/app_movil/evidencias/evidencias Sprint 6/Evidencia_Sprint6.md>)
+  - Docker: prueba completa repetida el 2-12 con el código actual — 43 rutas, migraciones al día, 226 de 226 pruebas dentro del contenedor y prueba de humo de 29 comprobaciones sobre PostgreSQL. Evidencia en [`Evidencia_Docker_Sprint5.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend/docs/Evidencia_Docker_Sprint5.md>); manual técnico en [`Manual_Tecnico.md`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Documentos/Manual_Tecnico.md>)
+  - Cierre: 17 de 22 historias con evidencia (14 completas y 3 con un límite declarado); retrospectiva del sprint en [`Metodologia_Scrum/Sprint_6`](<./Metodologia_Scrum/Sprint_6>)
+  - Límites conocidos: pulsera y Traccar solo con simulador, IA solo en modo simulado (el proveedor real no se probó) y push sin prueba en iOS
 
 **Fase 3 — Presentación y defensa final (Semanas 16-18)**
+- [x] Presentación final y guion en [`Fase 3`](<./Fase 3>), junto con los diarios de reflexión 3.1 de los integrantes
 
 ## Documentación
 
@@ -128,7 +134,7 @@ Cada perfil dependiente adicional que la misma cuenta agregue (manteniendo el pr
 
 ## Instrucciones para ejecutar el proyecto localmente
 
-### Backend (FastAPI) — Sprints 1 a 5 (autenticación, salud, cuidado, perfiles dependientes, cuidadores, panel, recordatorios y alertas, indicadores, cumplimiento, asistencia, pulsera y Traccar, eventos de seguridad e IA)
+### Backend (FastAPI) — Sprints 1 a 6 (autenticación, salud, cuidado, perfiles dependientes, cuidadores, panel, recordatorios y alertas, indicadores, cumplimiento, asistencia, pulsera y Traccar, eventos de seguridad, IA y push real con FCM)
 
 Código en [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend`](<./Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion/backend>).
 
@@ -142,7 +148,7 @@ docker compose up --build
 
 La API queda en `http://localhost:8000` y la documentación interactiva en `http://localhost:8000/docs`. Con Docker Compose, la API aplica las migraciones al arrancar y activa la tarea programada (`TAREAS_PROGRAMADAS=true`), que cada 60 s genera las actividades y crea recordatorios y alertas.
 
-Parámetros del Sprint 4 (con sus valores por defecto, en `app/core/config.py`; se pueden cambiar como variables de entorno): `RECORDATORIO_MINUTOS_ANTES=10`, `ALERTA_PLAZO_1_MINUTOS=30`, `ALERTA_PLAZO_2_MINUTOS=60`, `ZONA_HORARIA=America/Santiago`, `GENERAR_DIAS_ADELANTE=2` y `NOTIFICADOR=log`. Hoy los avisos no llegan al celular como push: el notificador solo los escribe en el log del backend y la app los muestra en la pantalla Avisos.
+Parámetros del Sprint 4 (con sus valores por defecto, en `app/core/config.py`; se pueden cambiar como variables de entorno): `RECORDATORIO_MINUTOS_ANTES=10`, `ALERTA_PLAZO_1_MINUTOS=30`, `ALERTA_PLAZO_2_MINUTOS=60`, `ZONA_HORARIA=America/Santiago`, `GENERAR_DIAS_ADELANTE=2` y `NOTIFICADOR=log`. Con `NOTIFICADOR=log` (valor por defecto) el notificador solo escribe los avisos en el log del backend y la app los muestra en la pantalla Avisos; con `NOTIFICADOR=fcm` se envían como push con Firebase (necesita el proyecto de Firebase y su cuenta de servicio, guardados solo en el `.env` local y nunca en el repositorio). El push real se probó en un celular Android.
 
 Parámetros del Sprint 5 (todos opcionales; los valores por defecto están en `app/core/config.py` y comentados en `.env.example`): `TRACCAR_TOKEN` (clave compartida con el servidor Traccar; vacía, la integración queda desactivada y responde 503), `BATERIA_BAJA_PORCENTAJE=15`, `EVENTO_VENTANA_DEDUP_MINUTOS=10`, `INACTIVIDAD_MINUTOS=180`, `INACTIVIDAD_RADIO_METROS=30`, `INACTIVIDAD_DESDE_HORA=8`, `INACTIVIDAD_HASTA_HORA=22`, `POSICIONES_DIAS_RETENCION=30`, `ALERTA_NIVEL_2_INCLUYE_TITULAR=false` y, para el asistente de IA, `IA_PROVEEDOR=simulado` (sin red ni clave; `anthropic` llama a la API real con `IA_API_KEY`, que va solo en el `.env` local y nunca en el repositorio), `IA_MODELO`, `IA_MAX_TOKENS`, `IA_TIMEOUT_SEGUNDOS` e `IA_MAX_CONSULTAS_DIA=30`. Para probar la pulsera sin hardware se usa `scripts/simular_pulsera.py` (con `--token` y `--id`, ver su encabezado); el servidor Traccar y su guía están en `backend/traccar/`. El asistente de IA está probado en modo simulado; el proveedor real no se probó.
 
@@ -157,7 +163,7 @@ alembic upgrade head
 TAREAS_PROGRAMADAS=true uvicorn app.main:app --reload   # sin esa variable no se generan actividades ni avisos solos
 ```
 
-**Pruebas** (216 pruebas: 210 más 6 del notificador FCM; no requieren Docker ni PostgreSQL, usan SQLite en memoria):
+**Pruebas** (226 pruebas; no requieren Docker ni PostgreSQL, usan SQLite en memoria; el 2-12 también se corrieron dentro del contenedor de Docker, con 226 de 226):
 
 ```bash
 pytest app/tests/ -v
@@ -176,6 +182,22 @@ flutter test   # 20 pruebas
 ```
 
 En el emulador de Android la app apunta al backend local en `10.0.2.2:8000`. Para ver recordatorios y alertas, el backend debe estar corriendo con la tarea programada activa y la cuenta debe tener actividades con hora; los avisos se abren con la campana del Home. Los eventos de seguridad (botón «Necesito ayuda» y alertas de la pulsera) llegan a la pantalla «Eventos de seguridad».
+
+## Hitos del cierre (Sprint 6 y Fase 3)
+
+Referencias a los commits de `main` (cada hash se puede consultar con `git show <hash>`):
+
+| Fecha | Hito | Commit |
+|---|---|---|
+| 27-11 | PR n.º 5: push real con Firebase (FCM) en backend y app | `7401b27` |
+| 2-12 | PR n.º 4: parche de seguridad, manual técnico y formatos de la Fase 3 | `a36a417` |
+| 2-12 | PR n.º 6: Dockerfile con la carpeta `scripts/` | `53aa415` |
+| 2-12 | PR n.º 7: aviso de privacidad y consentimiento en la app | `b746051` |
+| 2-12 | Informe final 2.6 actualizado | `98ae26a` |
+| 2-12 | Diario 3.1, presentación final y guion en `Fase 3` | `34f5da3` |
+| 3-12 | Evidencia de Docker (226 de 226) y ajustes de presentación, guion e informe | `f5d3062` |
+
+La cadena de migraciones de Alembic no cambió en el Sprint 6: 15 migraciones y una sola cabeza (`a5b6c7d8e9f0`).
 
 ## Integrantes del equipo
 
@@ -198,7 +220,7 @@ Arquitectura de alto nivel orientada a servicios:
 - **Base de datos (PostgreSQL):** modelo relacional que conecta cuentas, perfiles dependientes, actividades de cuidado y su estado de cumplimiento. Versionada con Alembic.
 - **Servidor Traccar:** recibe la señal GPS de la pulsera inteligente directo, sin pasar por el fabricante, y reenvía cada posición a la API (`POST /traccar/posiciones`), que crea los eventos de seguridad. En el Sprint 5 el flujo se probó con el simulador de la pulsera; el servidor y la pulsera reales no se probaron.
 - **Servicio de IA:** integración externa vía API de LLM, desacoplada del núcleo del sistema. En el Sprint 5 es un asistente de orientación general (con texto fijo de urgencia y sin enviar RUT, correo ni teléfonos al modelo) que funciona en modo simulado por defecto; el proveedor real (`IA_PROVEEDOR=anthropic`) está implementado y no se probó. Las farmacias cercanas quedan para una etapa posterior.
-- **Sistema de notificaciones/alertas:** genera recordatorios y escala a alertas al cuidador cuando una actividad no se confirma en el tiempo esperado. En el Sprint 4 corre como una tarea dentro del proceso de la API; el envío push real (FCM) queda pendiente.
+- **Sistema de notificaciones/alertas:** genera recordatorios y escala a alertas al cuidador cuando una actividad no se confirma en el tiempo esperado. Corre como una tarea dentro del proceso de la API; desde el Sprint 6 envía push real con Firebase (FCM), probado en un celular Android.
 
 ```
 [Pulsera GPS] ──> [Servidor Traccar] ──reenvía posiciones──┐
